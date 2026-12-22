@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='22.12.2026, 21:22 Uhr'</script>
+<script>window.APPV='22.12.2026, 21:37 Uhr'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -66,7 +66,28 @@ td:nth-child(2),th:nth-child(2){text-align:left}td:first-child{text-align:left;w
 .big{font-size:46px;font-weight:700;line-height:1;background:var(--acc);color:var(--acc-ink);padding:8px 12px;border-radius:4px}
 .hd{display:flex;gap:12px;align-items:center;margin-bottom:12px}.hd h2{margin:0}
 .at{display:grid;grid-template-columns:86px 1fr 40px;gap:8px;align-items:center;padding:4px 0}.at .bar{height:10px}
-</style></head><body><div id="app"></div>
+</style></head><body><div id="splash" role="status" aria-label="Alpenliga Manager wird geladen">
+<style>#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 35%,#1F7A4E,#0E3B26 72%);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px;transition:opacity .5s;cursor:pointer}
+#splash.out{opacity:0;pointer-events:none}
+#splash svg{width:min(50vw,230px);height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
+#splash .ball{transform-box:fill-box;transform-origin:center;animation:splBall 2.4s ease-in-out infinite}
+@keyframes splBall{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(180deg)}}
+#splash h1{margin:0;font-size:clamp(30px,8vw,46px);line-height:1.05;color:#fff}
+#splash p{margin:0;opacity:.88;font-size:16px;min-height:1.4em}
+#splash .sbar{width:min(70vw,320px);height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+#splash .sbar i{display:block;height:100%;width:0;background:#F0B323;border-radius:4px;animation:splBar 10s linear forwards}
+@keyframes splBar{to{width:100%}}
+#splash small{opacity:.65;font-size:13px}
+</style>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<path d="M100 8 L180 36 V100 C180 150 145 180 100 194 C55 180 20 150 20 100 V36 Z" fill="#15222B" stroke="#F0B323" stroke-width="6"/>
+<path d="M27 118 L62 72 L84 98 L110 56 L150 112 L173 90 L173 116 C166 150 140 173 100 186 C60 173 34 150 27 118Z" fill="#2E8B57"/>
+<path d="M110 56 L123 76 L114 72 L106 81 L98 74Z" fill="#fff"/><path d="M62 72 L71 84 L64 82 L58 88 L54 83Z" fill="#fff"/>
+<g class="ball"><circle cx="100" cy="122" r="30" fill="#fff" stroke="#15222B" stroke-width="3"/><polygon points="100,109 112.4,118 107.6,132.5 92.4,132.5 87.6,118" fill="#15222B"/><g stroke="#15222B" stroke-width="3"><line x1="100" y1="109" x2="100" y2="92"/><line x1="112.4" y1="118" x2="128.5" y2="112.7"/><line x1="107.6" y1="132.5" x2="117.6" y2="146.3"/><line x1="92.4" y1="132.5" x2="82.4" y2="146.3"/><line x1="87.6" y1="118" x2="71.5" y2="112.7"/></g></g>
+</svg>
+<h1>Alpenliga Manager</h1><p id="splT">Kader wird geladen …</p><div class="sbar"><i></i></div><small>Tippen zum Überspringen</small></div>
+<script>(()=>{const s=document.getElementById('splash'),t=['Kader wird geladen …','Rasen wird gemäht …','Taktiktafel wird aufgebaut …','Scouts schwärmen aus …','Flutlicht geht an …','Fans strömen ins Stadion …'];let i=0,done=0;const iv=setInterval(()=>{i=(i+1)%t.length;const e=document.getElementById('splT');if(e)e.textContent=t[i]},1700);const end=()=>{if(done)return;done=1;clearInterval(iv);s.classList.add('out');setTimeout(()=>s.remove(),550)};setTimeout(end,10000);s.addEventListener('click',end)})()</script>
+<div id="app"></div>
 <script>
 const LG={'Bundesliga':'Bayern München:85,Borussia Dortmund:80,Bayer Leverkusen:79,RB Leipzig:77,VfB Stuttgart:75,Eintracht Frankfurt:74,SC Freiburg:73,TSG Hoffenheim:71,Borussia Mönchengladbach:70,Werder Bremen:69,1. FC Köln:69,FSV Mainz 05:68,1. FC Union Berlin:68,FC Augsburg:67,Hamburger SV:67,FC Schalke 04:64,SV Elversberg:62,SC Paderborn 07:62',
 'Premier League':'Manchester City:85,Arsenal:84,Liverpool:84,Chelsea:80,Manchester United:77,Tottenham Hotspur:77,Newcastle United:77,Aston Villa:76,Brighton:72,Crystal Palace:72,West Ham United:71,Brentford:70,Fulham:70,Bournemouth:70,Nottingham Forest:69,Everton:68,Wolverhampton:66,Leeds United:64,Burnley:62,Sunderland:62',
@@ -122,7 +143,7 @@ function strOf(sq,xi,ment){const x=xi.map(id=>sq.find(p=>p.id==id)),by=q=>x.filt
  return{a:a+ment*3,d:d-ment*3}}
 const auto=()=>{G.xi=autoXI(SQ(),G.sl)},str=()=>{const s=strL(SQ(),G.xi,G.sl),pr=G.pr||0,tp=G.tp||0,b=spB(),rb=roleB(),db=dynB(),tk=1+(mA(5)-10)*.04;return{a:s.a+G.ment*3+pr*1.5+tp*2+(b.a+rb.a)*tk+db.a+(mA(2)-10)*.12,d:s.d-G.ment*3+pr-tp*1.5+(b.d+rb.d)*tk+db.d+(mA(3)-10)*.12}},tStr=i=>{if(i==G.me)return str();const c=coachOf(i),b=G.x&&G.x[i]?{a:G.x[i].s,d:G.x[i].s}:strL(G.teams[i].sq,autoXI(G.teams[i].sq,tfm(i)),tfm(i));return{a:b.a+(c.a[2]-10)*.1,d:b.d+(c.a[3]-10)*.1}};
 function save(){try{localStorage.setItem('alm3',JSON.stringify(G))}catch(e){}}
-function start(i){const l=LG[SL].split(',').map(x=>x.split(':'));
+function start(i){MENU=0;const l=LG[SL].split(',').map(x=>x.split(':'));
  G={lg:SL,me:i,season:1,pv2:1,div:1,t2:mkT2(SL),form:'4-4-2',sl:PRE['4-4-2'].slice(),pr:0,tp:0,ment:0,budget:(+l[i][1]-45)**2*60,last:null,teams:l.map(([n,s])=>({n,s:+s,sq:genClub(+s,SL,n)}))};
  setup=false;tab='home';startSeason();mkCups();G.teams.forEach(t=>nums(t.sq));G.nv=1;G.teams.forEach(t=>t.sq.forEach(cInit));G.wb=rw(wages()*1.12);G.yt=[];youthIntake();G.cv=1;auto();market();save();render()}
 function startSeason(){const n=G.teams.length;G.md=0;G.res=[];G.last=null;G.end=null;G.tb=G.teams.map(()=>({p:0,w:0,d:0,l:0,gf:0,ga:0,pt:0}));
@@ -647,7 +668,7 @@ function fateTxt(){const n=G.teams.length,rk=G.end.rank,rel=(G.cups||[]).find(c=
  if(G.div==1){if(rk>=n-1)return' Ihr steigt ab.';if(rk==n-2)return w?' In der Relegation habt ihr die Klasse gehalten.':' Nach der verlorenen Relegation steigt ihr ab.'}else{if(rk<=2)return' Ihr steigt auf!';if(rk==3)return w?' Über die Relegation steigt ihr auf!':' In der Relegation hat es nicht gereicht.'}return''}
 function otherTbl(){const d=3-G.div;return`<section class=card><h2>${LGN(d)}, Saison ${G.season}</h2><table><tr><th></th><th>Verein</th><th>Sp</th><th>S</th><th>U</th><th>N</th><th>Diff</th><th>Pkt</th></tr>`+tbl2().map((t,k)=>`<tr class="${zc(k,d)}"><td>${k+1}</td><td>${t.n}</td><td>${t.p}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gd>0?'+':''}${t.gd}</td><td>${t.pt}</td></tr>`).join('')+'</table>'+lgd(d)+'</section>'}
 let CS={st:'load',slots:{},db:null,uid:null,busy:null,cf:null,err:''};
-const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),rr=()=>{if(!G||setup||(tab=='home'&&!LV&&D==null))render()};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),rr=()=>{if(!G||setup||MENU||(tab=='home'&&!LV&&D==null))render()};
 function localSlots(){const K='alm3s',rd=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}},wr=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){throw{code:'quota_exceeded'}}CS.slots=o};
  CS.uid='local';CS.local=1;CS.slots=rd();CS.db={doc:p=>{const k=p.split('/').pop();return{set:async d=>{const o=rd();o[k]=d;wr(o)},delete:async()=>{const o=rd();delete o[k];wr(o)}}}};CS.st='ok';setTimeout(rr,0)}
 (async()=>{try{if(!window.claude){return localSlots()}const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]),id=db&&user?await user.id():null;if(!db||!id){return localSlots()}
@@ -655,7 +676,7 @@ function localSlots(){const K='alm3s',rd=()=>{try{return JSON.parse(localStorage
  db.collection('data/users/'+id).onSnapshot(q=>{clearTimeout(t);CS.slots={};q.docs.forEach(d=>{if(d.exists)CS.slots[d.id]=d.data()});CS.st='ok';rr()},()=>{clearTimeout(t);CS.st='err';CS.err='Die Speicherplätze konnten nicht geladen werden.';rr()})}catch(e){CS.st='off';rr()}})();
 async function pack(o){const s=JSON.stringify(o);if(!window.CompressionStream)return{raw:s};const u=new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let b='';for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return{z:btoa(b)}}
 async function unpack(d){if(d.raw)return JSON.parse(d.raw);const b=atob(d.z),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
-function useSafe(o){if(!o||!Array.isArray(o.teams)||o.me==null||!o.teams[o.me])throw new Error('bad');const old=G;try{useState(o)}catch(e){G=old;throw e}setup=false;NEG=null;D=null;tab='home';save()}
+function useSafe(o){if(!o||!Array.isArray(o.teams)||o.me==null||!o.teams[o.me])throw new Error('bad');const old=G;try{useState(o)}catch(e){G=old;throw e}MENU=0;setup=false;NEG=null;D=null;tab='home';save()}
 const cerr=e=>e&&e.code=='quota_exceeded'?'Der Speicher ist voll. Lösche einen anderen Speicherplatz.':e&&(e.code=='permission_denied'||e.code=='not_granted')?'Speichern ist für dich hier nicht erlaubt.':'Das hat nicht geklappt'+(e&&e.message?': '+e.message:'.');
 async function saveSlot(k){if(!CS.db||CS.busy)return;if(CS.slots[k]&&CS.cf!='s'+k){CS.cf='s'+k;return render()}CS.cf=null;CS.busy=k;render();
  try{const p=await pack(G),doc={...p,club:nm(G.me),lg:LGN(),season:G.season,md:G.md,at:Date.now(),v:1};if(JSON.stringify(doc).length>250000)throw{message:'Der Spielstand ist zu groß für einen Speicherplatz. Nutze die Datei-Sicherung.'};
@@ -1292,13 +1313,14 @@ function theme(){const R=document.documentElement&&document.documentElement.styl
  const[c1,c2]=kit(nm(G.me)),ok=c=>{const l=lumC(c);return l>45&&l<225},acc=ok(c1)?c1:ok(c2)?c2:'#F0B323',hd=lumC(c1)<235?c1:lumC(c2)<235?c2:'#1B2A4A',line=cd(hd,c2)>90?c2:cd(hd,c1)>90?c1:lumC(hd)<150?'#FFFFFF':'#15222B';
  R.setProperty('--acc',acc);R.setProperty('--acc-ink',lumC(acc)>150?'#15222B':'#fff');R.setProperty('--hd',hd);R.setProperty('--hd-ink',lumC(hd)>150?'#15222B':'#fff');R.setProperty('--hd-line',line)}
 function loadCard(){const sl=['slot1','slot2','slot3'];let h=`<section class=card><h2>Spielstand laden</h2>${msg?`<p class=mu>${msg}</p>`:''}`;
- if(setup&&G)h+=`<div class=seg><button class=pri onclick="setup=false;render()">Zurück zu ${nm(G.me)}, Saison ${G.season}, Spieltag ${G.md}</button></div>`;
+ if(G&&(setup||MENU))h+=`<div class=svs><div><b>${setup?'Zurück zum aktuellen Spiel':'Weiterspielen'}</b><small>${nm(G.me)}, ${LGN()}, Saison ${G.season}, Spieltag ${G.md}. Automatisch gespeichert.</small></div><div class=seg><button class=pri onclick="setup=false;MENU=0;tab='home';render();scrollTo(0,0)">Weiterspielen</button></div></div>`;
  if(CS.st=='load')h+='<p class=mu>Speicherplätze werden geladen.</p>';else if(CS.st=='err')h+=`<p class=mu>${CS.err}</p>`;
  else if(CS.st=='ok'){const f=sl.filter(k=>CS.slots[k]);h+=f.length?f.map(k=>{const d=CS.slots[k];return`<div class=svs><div><b>Speicherplatz ${k.slice(-1)}</b><small>${esc(d.club)}, ${esc(d.lg)}, Saison ${+d.season||1}, Spieltag ${+d.md||0}. Gespeichert am ${new Date(+d.at).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})}.</small></div><div class=seg><button class=pri onclick="CS.cf='l${k}';loadSlot('${k}')">Laden</button></div></div>`}).join(''):'<p class=mu>Noch kein Speicherplatz belegt.</p>'}
  return h+`<div class=seg><label class=fbtn>Spielstand-Datei laden<input type=file accept=".json,application/json" onchange="impFile(this)" hidden></label></div><p class=mu>Oder starte unten eine neue Karriere.</p>${window.APPV?`<p class=mu style="font-size:12px">App-Version vom ${window.APPV}.</p>`:''}</section>`}
+let MENU=1;
 function render(){theme();setCK();let h;
- if(setup||!G){const l=LG[SL].split(',').map(x=>x.split(':'));
-  h=`<header><div><h1>Alpenliga Manager</h1><span>Wähle Liga und Verein</span></div></header><main>${loadCard()}<section class=card><h2>Neue Karriere</h2><h3>Liga</h3><div class=seg>${Object.keys(LG).map(k=>`<button class="${SL==k?'on':''}" onclick="SL='${k}';render()">${k}</button>`).join('')}</div><p class=mu>Bundesliga 2026/27 mit den 18 echten Vereinen und echten Spielernamen, die Werte sind meine Schätzung. Kader und Sommertransfers sind nicht überall geprüft, auffüllende Spieler sind erfunden. Premier League und La Liga haben echte Vereine mit erfundenen Spielern.</p>`+l.map(([n,s],i)=>`<div class=row2 onclick="start(${i})"><span></span><span>${n}</span><b>${s}</b><span class=gl>${sm((s-45)**2*60)}</span></div>`).join('')+'</section></main>'}
+ if(setup||!G||MENU){const l=LG[SL].split(',').map(x=>x.split(':'));
+  h=`<header><div><h1>Alpenliga Manager</h1><span>Spiel laden oder neue Karriere starten</span></div></header><main>${loadCard()}<section class=card><h2>Neue Karriere</h2><h3>Liga</h3><div class=seg>${Object.keys(LG).map(k=>`<button class="${SL==k?'on':''}" onclick="SL='${k}';render()">${k}</button>`).join('')}</div><p class=mu>Bundesliga 2026/27 mit den 18 echten Vereinen und echten Spielernamen, die Werte sind meine Schätzung. Kader und Sommertransfers sind nicht überall geprüft, auffüllende Spieler sind erfunden. Premier League und La Liga haben echte Vereine mit erfundenen Spielern.</p>`+l.map(([n,s],i)=>`<div class=row2 onclick="start(${i})"><span></span><span>${n}</span><b>${s}</b><span class=gl>${sm((s-45)**2*60)}</span></div>`).join('')+'</section></main>'}
  else{h=`<header><div><h1>${nm(G.me)}</h1><span>${LGN()}, Saison ${G.season}, Spieltag ${G.md} von ${G.N}${G.day!=null?', '+fD(G.day,{day:'2-digit',month:'2-digit'}):''}</span></div><div class=bud><small>Budget</small>${money(G.budget)}</div></header>`+(msg?`<div class=msg role=status>${msg}</div>`:'')+'<main>'+V[tab]()+'</main><nav>'+TABS.map(([k,l])=>`<button class="${k==tab?'on':''}" onclick="go('${k}')">${l}</button>`).join('')+'</nav>'+(D!=null?modal():OPV!=null?oppUI(OPV):tab=='squad'&&KP?kpPick():'')}
  $('#app').innerHTML=h;if(MQ){MQ=false;const i=$('#mq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}}
 function useState(o){G=o;uid=Math.max(...G.teams.concat(G.t2||[]).flatMap(t=>(t.sq||[]).map(p=>p.id)),...(G.fp||[]).map(p=>p.id),...(G.yt||[]).map(p=>p.id),...(G.loans||[]).map(x=>x.p.id),...Object.values(G.osq||{}).flat().map(p=>p.id))+1;if(!G.sl){G.sl=PRE['4-4-2'].slice();G.pr=0;G.tp=0;auto()}if(!G.cups)mkCups();if(!G.cups.some(c=>c.k=='el'))mkEuro();market();if(!G.pv2){G.teams.forEach(t=>t.sq.forEach(p=>p.pot=potOf(p)));(G.fp||[]).forEach(p=>p.pot=potOf(p));G.pv2=1}if(!G.av2){G.teams.concat(G.t2||[]).flatMap(t=>t.sq||[]).concat(G.fp||[],G.yt||[]).forEach(p=>{if(p.p=='TW'){p.pw=[];return}morePos(p,!PX[p.n]&&ps(p).length==1);const r0=p.r;mkAt(p,r0,KAT[p.n]);p.pot=Math.max(p.pot||p.r,p.r)});G.av2=1}if(!G.pfix){G.teams.concat(G.t2||[]).flatMap(t=>t.sq||[]).forEach(p=>{const X=PX[p.n];if(!X||p.p=='TW'||ps(p)[0]==X[0]&&X.every(c=>ps(p).includes(c)))return;const keep=ps(p).filter(c=>!X.includes(c)&&p.lp&&p.lp[c]>=100);p.ps=X.concat(keep);morePos(p,false);mkAt(p,p.r,KAT[p.n])});G.pfix=1}if(!G.rdv){genFP();G.rdv=1}if(!G.t2){G.t2=mkT2(G.lg);G.div=1;mkFx2();for(let r=0;r<G.md;r++)sim2(r)}if(!G.nv){G.teams.forEach(t=>nums(t.sq));G.nv=1}if(!G.cv){G.teams.forEach(t=>t.sq.forEach(cInit));G.wb=rw(wages()*1.12);G.yt=[];youthIntake();G.cv=1}}
