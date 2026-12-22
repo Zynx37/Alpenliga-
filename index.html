@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='22.12.2026, 23:29 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='22.12.2026, 23:43 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -467,9 +467,9 @@ function bPhys(B,dt){if(B.vx==null){B.vx=0;B.vy=0;B.vz=0}if(B.z==null)B.z=0;
 function bPath(B,n){const c={x:B.x,y:B.y,z:B.z||0,vx:B.vx||0,vy:B.vy||0,vz:B.vz||0},dt=anTS()/60,o=[];for(let i=0;i<n;i++){bPhys(c,dt);o.push({x:c.x,y:c.y,z:c.z})}return o}
 function pVel(p){const f=60/anTS();return{x:(p.vx||0)*PMX*f,y:(p.vy||0)*PMY*f}}
 function bKick(A,k,tx,ty,mode,rec,err,sm){const B=A.ball,d=Math.max(1,mD(B,{x:tx,y:ty}));let vh,vz=0;
- if(mode=='lob'){const T=(.95+d/23)*(Math.random()<.3?1.3:1);vh=d/T*(1+d*.0045);vz=9.81*T/2*1.04}
+ if(mode=='lob'){const T=(.7+d/32)*(Math.random()<.15?1.2:1);vh=d/T*(1+d*.0045);vz=9.81*T/2*1.04}
  else if(mode=='clear'){vh=R2(13,24);vz=R2(10,17)}
- else if(mode=='punt'){vh=R2(20,26);vz=R2(14,19)}
+ else if(mode=='punt'){vh=R2(23,29);vz=R2(11,15)}
  else if(mode=='throw'){const T=.55+d/32;vh=d/T;vz=9.81*T/2-2/T;B.z=2}
  else{const va=4+d*.13;vh=Math.min(30,Math.sqrt(va*va+2*(1.5+.07*va)*d*1.1))}
  vh*=sm||1;const a=Math.atan2((ty-B.y)*PMY,(tx-B.x)*PMX)+(err||0);B.vx=Math.cos(a)*vh;B.vy=Math.sin(a)*vh;B.vz=vz;
@@ -486,7 +486,7 @@ function bTake(A,k,gkc){const B=A.ball,p=A.pos[k],z=B.z||0,share=k[0]=='u'?LV.pu
  const q=cl(.955+(share-.5)*.15-(z>1.85?.1:z>.55?.04:0)-Math.hypot(B.vx,B.vy)*.003,.7,.985);
  if(Math.random()>q){const a=Math.random()*Math.PI*2,sp=R2(3,7);B.vx=Math.cos(a)*sp;B.vy=Math.sin(a)*sp;B.vz=z>.3?1:R2(.5,2.5);A.car=null;A.cd={k,f:A.fr};A.loose=A.fr;return}
  const pv=pVel(p),dir=k[0]=='u'?1:-1;B.vx=pv.x+dir*.8;B.vy=pv.y;if(z<.55){B.vz=0;B.z=0}else B.vz=Math.min(0,B.vz)*.2;
- A.car=k;A.T=k[0];A.tch=A.fr+8;A.hold=R(25,55);A.drib=null;A.gkh=0}
+ A.car=k;A.T=k[0];A.tch=A.fr+8;{const zn=k[0]=='u'?p.x:1-p.x;A.hold=zn<.45?R(50,100):zn<.7?R(35,75):R(25,55)}A.drib=null;A.gkh=0}
 function anChase(A){const Q=A.pass,B=A.ball;let path,i0;if(Q&&A.fr-Q.f<Q.path.length-10){path=Q.path;i0=A.fr-Q.f}else{if(!A.lp||A.fr-A.lp.f>=10)A.lp={f:A.fr,path:bPath(B,160)};path=A.lp.path;i0=A.fr-A.lp.f}
  const ch={},spm=8*anTS()/60,icp=k=>{const p=A.pos[k];if(!p)return{x:B.x,y:B.y,j:999};for(let j=i0;j<path.length;j+=2){const q=path[j];if(q.z>2.4)continue;if(mD(p,q)<=(j-i0)*spm+.6)return{x:q.x,y:q.y,j:j-i0}}const q=path[path.length-1];return{x:q.x,y:q.y,j:999}};
  ['u','o'].forEach(t=>{if(Q&&Q.from&&t!=Q.from[0]&&A.fr-Q.f<14)return;let best=null;anKeys().forEach(k=>{if(k[0]!=t||(A.down&&A.down[k]>A.fr))return;if(k==anGK(t)){const pe=path[path.length-1];if(!(t=='u'?(B.x<.17||pe.x<.165):(B.x>.83||pe.x>.835)))return}const r=icp(k);if(!best||r.j<best[1].j)best=[k,r]});if(best){best[1].v=Q&&Q.from&&t!=Q.from[0]?7:8.2;ch[best[0]]=best[1]}});
@@ -500,7 +500,7 @@ function anOut(A){const B=A.ball,side=B.y<0||B.y>1,tm=A.lt=='u'?'o':'u';B.vx=B.v
  else{const gs=B.x<0?'u':'o',o2=gs=='u'?'o':'u';if(A.lt==gs){B.x=gs=='u'?.004:.996;B.y=B.y<.5?.004:.996;A.rst={t:'eck',tm:o2,k:anNear(o2,B),f:A.fr,h:0}}else{B.x=gs=='u'?.05:.95;B.y=cl(B.y,.4,.6);A.rst={t:'ab',tm:gs,k:anGK(gs),f:A.fr,h:0}}}
  A.car=null;A.pass=null;A.ch=null;A.T=A.rst.tm}
 function anRst(A){const R0=A.rst,B=A.ball,p=A.pos[R0.k];if(!p||lvRed(R0.k)){R0.k=anNear(R0.tm,B);return}
- if(R0.t=='ans'){B.vx=B.vy=B.vz=0;if(!R0.h){B.x=.5;B.y=.5;B.z=0;if(mD(p,B)>.9&&A.fr-R0.f>500){p.x+=(B.x-.4*(R0.tm=='u'?1:-1)/PMX-p.x)*.05;p.y+=(B.y-p.y)*.05}if(mD(p,B)<.9&&A.fr-R0.f>120)R0.h=A.fr;return}if(A.fr-R0.h<40)return;const d=R0.tm=='u'?1:-1,tg={x:.5-d*.13,y:.5+R2(-.12,.12)},ms=anKeys().filter(q=>q[0]==R0.tm&&q!=R0.k&&q!=anGK(R0.tm)&&A.pos[q]).sort((a,b)=>mD(A.pos[a],tg)-mD(A.pos[b],tg)),to=Math.random()<.35&&R0.k2&&A.pos[R0.k2]?R0.k2:ms[0];if(!to){A.rst=null;return}const tp=A.pos[to];bKick(A,R0.k,tp.x,tp.y,'ground',to,R2(-.02,.02));return}
+ if(R0.t=='ans'){B.vx=B.vy=B.vz=0;if(!R0.h){B.x=.5;B.y=.5;B.z=0;if(mD(p,B)>.9&&A.fr-R0.f>500){p.x+=(B.x-.4*(R0.tm=='u'?1:-1)/PMX-p.x)*.05;p.y+=(B.y-p.y)*.05}if(mD(p,B)<.9&&A.fr-R0.f>120)R0.h=A.fr;return}if(A.fr-R0.h<40)return;const d=R0.tm=='u'?1:-1,tg={x:.5-d*R2(.17,.27),y:.5+R2(-.14,.14)},ms=anKeys().filter(q=>q[0]==R0.tm&&q!=R0.k&&q!=R0.k2&&q!=anGK(R0.tm)&&A.pos[q]&&(A.pos[q].x-.5)*d<-.06).sort((a,b)=>mD(A.pos[a],tg)-mD(A.pos[b],tg)),to=ms[0];A.kob=A.fr;if(!to){A.rst=null;return}const tp=A.pos[to];bKick(A,R0.k,tp.x,tp.y,'ground',to,R2(-.02,.02));return}
  if(!R0.h){if(mD(p,B)<.8||A.fr-R0.f>420)R0.h=A.fr;return}
  B.x=p.x;B.y=p.y;B.z=R0.t=='ein'?2.05:0;if(A.fr-R0.h<45)return;const tm=R0.tm,dir=tm=='u'?1:-1;
  if(R0.t=='ein'){const ms=anKeys().filter(q=>q[0]==tm&&q!=R0.k&&q!=anGK(tm)&&A.pos[q]).sort((a,b)=>mD(A.pos[a],B)-mD(A.pos[b],B)),to=ms[Math.random()<.65?0:1]||ms[0];if(!to){A.rst=null;return}const tp=A.pos[to];bKick(A,R0.k,tp.x,tp.y,'throw',to,R2(-.04,.04))}
@@ -512,20 +512,20 @@ function anPass(A,k,c,dir,share,og){const ks=anKeys(),gk=anGK(A.T),B=A.ball,mate
  if(own&&pressed&&k!=gk&&Math.random()<.35){const tx=cl(c.x+dir*R2(.3,.45),.05,.95),ty=cl(c.y+R2(-.25,.25),.08,.92);bKick(A,k,tx,ty,'clear',anNear(A.T,{x:tx,y:ty}),R2(-.15,.15));return}
  const lane=t=>{let m=99;const ax=c.x*PMX,ay=c.y*PMY,dx=t.x*PMX-ax,dy=t.y*PMY-ay,l2=dx*dx+dy*dy||1;opp.forEach(o=>{const p=A.pos[o],px=p.x*PMX,py=p.y*PMY,u=cl(((px-ax)*dx+(py-ay)*dy)/l2,0,1);m=Math.min(m,Math.hypot(ax+dx*u-px,ay+dy*u-py))});return m},
   mk=t=>{let m=99;opp.forEach(o=>{m=Math.min(m,mD(A.pos[o],t))});return m};
- const w=mates.map(q=>{const p=A.pos[q],d=mD(p,c),fw=(p.x-c.x)*dir,ln=lane(p),mm=mk(p);let wt=(q==gk?.1:1)*Math.exp(-d/(fin?18:14))*(1+cl(fw*5,-.6,2.2));if(ln<1.8)wt*=.12;else if(ln<3.5)wt*=.5;if(mm<2)wt*=.35;if(d<5)wt*=.3;return[q,wt]});
+ const zn=dir>0?c.x:1-c.x,kob=A.kob&&A.fr-A.kob<400,w=mates.map(q=>{const p=A.pos[q],d=mD(p,c),fw=(p.x-c.x)*dir,ln=lane(p),mm=mk(p);let wt=(q==gk?(zn<.3?.35:.05):1)*Math.exp(-d/(fin?18:15))*(1+(kob?cl(fw*1.5,-.2,.25):zn<.4?cl(fw*2.2,-.3,.5):zn<.66?cl(fw*3.2,-.4,1.1):cl(fw*5,-.6,2.2)));if(d>30&&!A.gkh)wt*=.3;if(ln<1.8)wt*=.12;else if(ln<3.5)wt*=.5;if(mm<2)wt*=.35;if(d<5)wt*=.3;return[q,wt]});
  const to=wpick(w),tp=A.pos[to],d=mD(tp,c),ln=lane(tp);let md=d>30?(Math.random()<.75?'lob':'ground'):(ln<2.5&&d>14&&Math.random()<.45)?'lob':'ground';if(A.gkh)md=d<25?'throw':'lob';
- const ok=Math.random()<cl(.95+(share-.5)*.3-d*.003-(fin?.06:0)-(pressed?.06:0)-(md=='lob'?.04:0),.62,.98),tv=pVel(tp),T=md=='ground'?d/Math.max(6,(4+d*.13+Math.sqrt(16+d*3.2))/2):md=='throw'?.55+d/32:.95+d/23,
+ const ok=Math.random()<cl(.95+(share-.5)*.3-d*.003-(fin?.06:0)-(pressed?.06:0)-(md=='lob'?.04:0),.62,.98),tv=pVel(tp),T=md=='ground'?d/Math.max(6,(4+d*.13+Math.sqrt(16+d*3.2))/2):md=='throw'?.55+d/32:.7+d/32,
   tx=cl(tp.x+(tv.x*T*.8+(md=='ground'?dir*.6:0))/PMX,.02,.98),ty=cl(tp.y+tv.y*T*.8/PMY,.03,.97),err=ok?R2(-.025,.025):(Math.random()<.5?-1:1)*R2(.12,.36),sm=ok?1:(Math.random()<.5?R2(.68,.8):R2(1.2,1.35));
  if(A.gkh&&md=='throw'){A.thw={k,f:A.fr}}bKick(A,k,tx,ty,md,to,err,sm);if(A.pass){A.pass.ok=ok;A.pass.d=d}}
 function anFlow(){const L=LV,A=L.an,B=A.ball,dt=anTS()/60;if(B.vx==null){B.vx=B.vy=B.vz=0;B.z=0}A.down=A.down||{};
- if(A.car&&A.gkh&&A.pos[A.car]){const p=A.pos[A.car];B.x=p.x+(A.car[0]=='u'?.003:-.003);B.y=p.y;B.z=.95;B.vx=B.vy=B.vz=0}else if(!(A.rst&&A.rst.h))bPhys(B,dt);
+ if(A.car&&A.gkh&&A.pos[A.car]){const p=A.pos[A.car],ly=A.dvl&&A.dvl.k==A.car&&A.fr-A.dvl.f<55;B.x=p.x+(A.car[0]=='u'?.003:-.003);B.y=p.y;B.z=ly?.35+.6*Math.max(0,(A.fr-A.dvl.f-35)/20):.95;B.vx=B.vy=B.vz=0}else if(!(A.rst&&A.rst.h))bPhys(B,dt);
  {const gl=B.x<0?'u':B.x>1?'o':null;if(gl&&!A.rst&&Math.abs(B.y-.5)*PMY<3.66&&(B.z||0)<2.44){const g=anGK(gl),gp=A.pos[g];B.x=gl=='u'?.012:.988;B.vx=B.vy=B.vz=0;if(gp){gp.x=B.x+(gl=='u'?.005:-.005);gp.y=cl(B.y,.46,.54)}bTake(A,g,true);return}}
  if(!A.rst&&(B.x<-.004||B.x>1.004||B.y<-.006||B.y>1.006)){anOut(A);return}
  if(A.rst){anRst(A);return}
  if(!A.car){const c0=bCtl(A);if(c0)bTake(A,c0[0],c0[2]);else{anChase(A);return}}
  const k=A.car,c=A.pos[k];if(!k||!c||lvRed(k)){A.car=null;return}
  const dir=A.T=='u'?1:-1,share=A.T=='u'?L.pu:1-L.pu,og=A.T=='u'?'o':'u',pv=pVel(c),spd=Math.hypot(pv.x,pv.y),rt=anTS()/1.82;
- if(!A.drib||A.fr%100==0)A.drib={x:cl(c.x+dir*R2(.03,.1),.05,.95),y:cl(c.y+R2(-.07,.07),.08,.92)};
+ if(!A.drib||A.fr%100==0)A.drib={x:cl(c.x+dir*((dir>0?c.x:1-c.x)<.45?R2(-.01,.04):R2(.03,.09)),.05,.95),y:cl(c.y+R2(-.07,.07),.08,.92)};
  if(!A.gkh){const fx=spd>1?pv.x/spd:dir,fy=spd>1?pv.y/spd:0,sp={x:c.x+fx*.5/PMX,y:c.y+fy*.5/PMY},dm=mD(sp,B);
   if(dm>3.6&&mD(c,B)>3.6){A.car=null;A.loose=A.fr;A.cd={k,f:A.fr-10};return}
   if((B.z||0)<.4&&dm<1&&A.fr>=(A.tch||0)){const bv=Math.hypot(B.vx,B.vy),dot=(B.x-c.x)*PMX*fx+(B.y-c.y)*PMY*fy;
@@ -542,7 +542,7 @@ function anFlow(){const L=LV,A=L.an,B=A.ball,dt=anTS()/60;if(B.vx==null){B.vx=B.
  if(dp&&mD(dp,c)<1.6&&!A.gkh&&Math.random()<.5)A.hold=0;
  anPass(A,k,c,dir,share,og)}
 function anFT(A,k,p){const B=A.ball,gk=k==anGK(k[0]),own=k[0]=='u'?0:1;
- if(A.down&&A.down[k]>A.fr)return[p,0];
+ if(A.down&&A.down[k]>A.fr)return[p,0];if(A.dvl&&A.dvl.k==k&&A.fr-A.dvl.f<55)return[p,0];
  if(A.rst){const R0=A.rst;if(R0.t=='ans'){const d=k[0]=='u'?1:-1;if(k==R0.k)return[{x:.5-d*.4/PMX,y:.5},4];if(k==R0.k2)return[{x:.5-d*1.5/PMX,y:.5+9/PMY},4];const b=anBase(k);let x=k[0]=='u'?Math.min(b.x,.47):Math.max(b.x,.53),y=b.y;if(k[0]!=R0.tm){const dx=(x-.5)*PMX,dy=(y-.5)*PMY,dd=Math.hypot(dx,dy);if(dd<10.5){const f2=10.5/(dd||1);x=.5+dx*f2/PMX;y=.5+dy*f2/PMY}}return[{x,y},gk?3:4.6]}return k==R0.k?[B,6]:[anBase(k),3.5]}
  if(k==A.car){if(A.gkh)return[p,0];return mD(p,B)>1.2?[B,7]:[A.drib||p,5.6]}
  if(!A.car){if(A.ch&&A.ch[k])return[A.ch[k],A.ch[k].v||8]}
@@ -553,8 +553,14 @@ function anMove(A,k,p){const [t,v0]=anFT(A,k,p),dxm=(t.x-p.x)*PMX,dym=(t.y-p.y)*
  let v=v0==null?(dm>8?5.4:dm>2.5?3.5:1.6):v0;v*=p.sf||(p.sf=.92+hsh(k)%17/100);
  const want=dm<.12?0:Math.min(v*ts,ts*Math.sqrt(10*dm)),tvx=dm>0?dxm/dm*want:0,tvy=dm>0?dym/dm*want:0,cx=(p.vx||0)*PMX,cy=(p.vy||0)*PMY,ac=v0===0?.2:.09;
  p.vx=(cx+(tvx-cx)*ac)/PMX;p.vy=(cy+(tvy-cy)*ac)/PMY;p.x=cl(p.x+p.vx,-.02,1.02);p.y=cl(p.y+p.vy,-.02,1.02)}
-function shAt(h,t){const f=t/h.T,l=.5*h.as*t*t;return{x:h.x0+(h.e1x-h.x0)*f+h.nx*l,y:h.y0+(h.e1y-h.y0)*f+h.ny*l,z:Math.max(0,h.z0+h.vz*t-4.905*t*t)}}
-function shV(h,t){return{x:(h.e1x-h.x0)/h.T+h.nx*h.as*t,y:(h.e1y-h.y0)/h.T+h.ny*h.as*t,z:h.vz-9.81*t}}
+function shSim(x0,y0,z0,vx,vy,vz,as,stopX,dX){const dt=1/120,P=[];let x=x0,y=y0,z=z0,t=0;
+ for(let i=0;i<480;i++){P.push({t,x,y,z,vx,vy,vz});const v=Math.hypot(vx,vy,vz),k=.0133*v,hv=Math.hypot(vx,vy)||1,nx=-vy/hv,ny=vx/hv,gr=z<=0&&vz<=0;
+  vx+=(-k*vx+nx*as-(gr?1.5*vx/hv:0))*dt;vy+=(-k*vy+ny*as-(gr?1.5*vy/hv:0))*dt;vz+=(-k*vz-9.81)*dt;x+=vx*dt;y+=vy*dt;z+=vz*dt;t+=dt;if(z<0){z=0;if(vz<-1.5){vz=-vz*.5;vx*=.85;vy*=.85}else vz=0}
+  if((x-stopX)*dX>=0){P.push({t,x,y,z,vx,vy,vz});break}}return P}
+function shSolve(x0,y0,z0,ex,ey,ez,vh,as){const d=Math.hypot(ex-x0,ey-y0)||1,dX=Math.sign(ex-x0)||1,T0=d/vh;let vx=(ex-x0)/d*vh*1.08,vy=(ey-y0)/d*vh*1.08,vz=(ez-z0+4.905*T0*T0)/T0,P;
+ for(let it=0;it<12;it++){P=shSim(x0,y0,z0,vx,vy,vz,as,ex,dX);const L=P[P.length-1],T=Math.max(.15,L.t),dy=L.y-ey,dz=L.z-ez,dx=(ex-L.x)*dX;if(dx>.05){vx*=1.15;vy*=1.15;continue}if(Math.abs(dy)<.012&&Math.abs(dz)<.012)break;vy-=dy/T;vz-=dz/T*1.15}return P}
+function shAt(h,t){if(h.P){const P=h.P,i=Math.min(P.length-2,Math.max(0,Math.floor(t*120))),a=cl(t*120-i,0,1),p=P[i],q=P[i+1];return{x:p.x+(q.x-p.x)*a,y:p.y+(q.y-p.y)*a,z:Math.max(0,p.z+(q.z-p.z)*a)}}const f=t/h.T,l=.5*h.as*t*t;return{x:h.x0+(h.e1x-h.x0)*f+h.nx*l,y:h.y0+(h.e1y-h.y0)*f+h.ny*l,z:Math.max(0,h.z0+h.vz*t-4.905*t*t)}}
+function shV(h,t){if(h.P){const p=h.P[Math.min(h.P.length-1,Math.max(0,Math.round(t*120)))];return{x:p.vx,y:p.vy,z:p.vz}}return{x:(h.e1x-h.x0)/h.T+h.nx*h.as*t,y:(h.e1y-h.y0)/h.T+h.ny*h.as*t,z:h.vz-9.81*t}}
 function shMk(x0,y0,z0,ex,ey,ez,Tt,as){const d=Math.hypot(ex-x0,ey-y0)||1,nx=-(ey-y0)/d,ny=(ex-x0)/d,off=.5*as*Tt*Tt;return{x0,y0,z0,e1x:ex-nx*off,e1y:ey-ny*off,nx,ny,as,T:Tt,vz:(ez-z0+4.905*Tt*Tt)/Tt,t:0,ph:0}}
 function shGo(A,S,k,gk,T,out,head,kind){const B=A.ball,dir=T=='u'?1:-1,gxl=T=='u'?1:0,pen=kind=='pen',fk=kind=='fk',gp=A.pos[gk]||{x:gxl-dir*.01,y:.5},sg=()=>Math.random()<.5?-1:1,
  x0=B.x*PMX,y0=B.y*PMY,z0=head?cl((A.s3&&A.s3.bh)||B.z||2,1.3,2.7):0;let yt=0,zt=1,res,ks=0;S.s=null;
@@ -568,15 +574,15 @@ function shGo(A,S,k,gk,T,out,head,kind){const B=A.ball,dir=T=='u'?1:-1,gxl=T=='u
  else{const hi=Math.random()<.45;yt=hi?R2(-3.2,3.2):sg()*R2(4.3,6.5);zt=hi?R2(2.75,4.2):R2(.15,1.4);res='miss'}
  let ex=gxl*PMX,ey=.5*PMY+yt,ez=zt;
  if(res=='wall'){const ws=(S.wall&&A.pos[S.wall])||anKeys().filter(q=>q[0]!=T&&q!=gk&&A.pos[q]).map(q=>A.pos[q]).sort((p,q)=>mD(p,B)-mD(q,B))[0]||{x:B.x+dir*.08,y:B.y};ex=ws.x*PMX;ey=ws.y*PMY;ez=R2(1.3,1.9)}
- const d=Math.hypot(ex-x0,ey-y0),vh=head?R2(12,16):pen?R2(21,26):fk?R2(22,27):kind=='long'?R2(26,31):R2(21,28),as=head?R2(-1,1):fk?sg()*R2(4,7.5):pen?R2(-1,1):R2(-3.5,3.5),h=shMk(x0,y0,z0,ex,ey,ez,cl(d/vh,.25,1.4),as);
- const kx=(gxl-dir*1.1/PMX)*PMX;h.tk=cl(h.T*(kx-x0)/((h.e1x-x0)||1e-6),.05,h.T*.98);Object.assign(h,{res,gk,dir,gxl,ks,g0:{x:gp.x,y:gp.y},head,pen,dts:.8});
+ const d=Math.hypot(ex-x0,ey-y0),vh=head?R2(12,16):pen?R2(21,26):fk?R2(22,27):kind=='long'?R2(26,31):R2(21,28),as=head?R2(-1,1):fk?sg()*R2(4,7.5):pen?R2(-1,1):R2(-3.5,3.5),vh2=Math.max(vh,d/1.5),PP=shSolve(x0,y0,z0,ex,ey,ez,vh2,as),h={P:PP,T:PP[PP.length-1].t,t:0,ph:0,as};
+ const kx=(gxl-dir*1.1/PMX)*PMX;{let it=PP.findIndex(q=>(q.x-kx)*dir>=0);if(it<0)it=PP.length-1;h.tk=cl(PP[it].t,.05,h.T*.98)}Object.assign(h,{res,gk,dir,gxl,ks,g0:{x:gp.x,y:gp.y},head,pen,dts:.8});
  B.z=z0;B.vx=B.vy=B.vz=0;S.phz=1;S.sh=h;if(head)A.hdr={k,f:A.fr};else A.kick={k,f:A.fr,tx:ex/PMX,ty:ey/PMY};A.car=null;A.lt=T;
  const P=shAt(h,h.tk),by=P.y/PMY,dy=by-gp.y;let rch;
  if(res=='catch'||res=='catchD'||res=='parry'||res=='tip')rch=dy;else if(pen){rch=!ks?0:Math.sign(yt)==ks?dy*R2(.62,.8):ks*R2(1.8,2.6)/PMY}else rch=dy*(res=='goal'?R2(.45,.72):R2(.2,.5));
- h.ky=gp.y+rch;h.kz=res=='goal'?Math.min(P.z,2.1)*R2(.6,1):P.z;h.rd=pen?0:Math.min(.14,h.tk*.3);h.kx=gxl-dir*1.1/PMX;
+ h.ky=gp.y+rch;h.kz=res=='goal'?Math.min(P.z,2.1)*R2(.6,1):P.z;h.rd=pen?0:Math.max(Math.min(.14,h.tk*.3),h.tk-.5);h.kx=gxl-dir*1.1/PMX;
  A.dv=Math.abs(rch*PMY)>.9||P.z>1.9?{k:gk,tz:h.ky,tx:h.kx,p:0,h:h.kz}:null}
 function shCross(A,S,k,tp,T){const B=A.ball,p=(S.tg&&S.tg[tp])||A.pos[tp]||B,h=shMk(B.x*PMX,B.y*PMY,0,p.x*PMX,p.y*PMY,R2(1.9,2.3),R2(1.25,1.55),(Math.random()<.5?-1:1)*R2(1.5,3.5));h.res='cross';h.tp=tp;h.dts=.62;S.sh=h;S.phz=1;S.s=null;A.kick={k,f:A.fr,tx:p.x,ty:p.y};A.car=null;A.lt=T;B.z=0;B.vx=B.vy=B.vz=0}
-function shStep(A,S){const h=S.sh,B=A.ball,dt=anTS()/60*(h.dts||.8),gk=h.gk,gp=gk&&A.pos[gk];
+function shStep(A,S){const h=S.sh,B=A.ball,gk=h.gk,gp=gk&&A.pos[gk],sm=h.res&&h.res!='miss'&&h.res!='cross'&&h.res!='loose'&&h.tk&&Math.abs(h.t-h.tk)<.2?.45:1,dt=anTS()/60*(h.dts||.8)*sm;
  if(h.ph==0){const te=h.res=='cross'||h.res=='goal'||h.res=='miss'||h.res=='post'||h.res=='bar'||h.res=='wall'?h.T:h.tk;h.t=Math.min(te,h.t+dt);const P=shAt(h,h.t);B.x=P.x/PMX;B.y=P.y/PMY;B.z=P.z;
   if(gp&&h.res!='cross'){const q=cl((h.t-h.rd)/Math.max(.05,h.tk-h.rd),0,1),e=Math.sin(q*Math.PI/2);gp.x=h.g0.x+(h.kx-h.g0.x)*e*.6;gp.y=h.g0.y+(h.ky-h.g0.y)*e;gp.vx=gp.vy=0;if(S.tg)S.tg[gk]={x:gp.x,y:gp.y};if(A.dv)A.dv.p=q}
   if(h.res=='goal'&&!S.gfr&&(B.x-h.gxl)*h.dir>0)S.gfr=A.fr;
@@ -604,10 +610,11 @@ function anOpen(S,T,og,dir,gk){const L=LV,A=L.an,B=A.ball,a=asf(),G0=k=>A.pos[k]
   if(ty=='box')ap={x:gxl-dir*R2(.22,.3),y:R2(.28,.72)};else if(ty=='bc')ap={x:gxl-dir*R2(.3,.38),y:R2(.35,.65)};else if(ty=='head')ap={x:gxl-dir*R2(.05,.11),y:Math.random()<.5?.08:.92};
   S.ap=ap;if(ap&&mates.length){S.ak=[...mates].sort((p,q)=>Math.hypot(G0(p).x-ap.x,G0(p).y-ap.y)-Math.hypot(G0(q).x-ap.x,G0(q).y-ap.y))[0];S.tg[S.ak]=ap}
   S.tg[S.k]=ty=='solo'?{x:gxl-dir*R2(.3,.36),y:R2(.3,.7)}:ty=='long'?{x:sp.x-dir*.05,y:sp.y}:ty=='bc'?{x:gxl-dir*R2(.2,.24),y:cl(sp.y+R2(-.08,.08),.2,.8)}:ty=='head'?{x:sp.x-dir*.04,y:sp.y+(ap&&ap.y<.5?.06:-.06)}:{x:sp.x-dir*.05,y:sp.y+R2(-.06,.06)};
-  S.hk=S.ak||S.k;const h=G0(S.hk);S.s={fx:B.x,fy:B.y,tx:h.x,ty:h.y,t:0,he:0,arc:0,h0:0,v:.03};A.car=null;A.lbl='';return true}
- if(S.st2==1){if(S.s){const h=G0(S.hk);S.s.tx=h.x;S.s.ty=h.y;S.s.t=Math.min(1,S.s.t+S.s.v*a);B.x=S.s.fx+(S.s.tx-S.s.fx)*S.s.t;B.y=S.s.fy+(S.s.ty-S.s.fy)*S.s.t;if(S.s.t>=1){S.s=null;A.car=S.hk}}
-  else{const h=G0(S.hk);B.x+=(h.x+dir*.007-B.x)*.2;B.y+=(h.y+.006-B.y)*.2}
-  const pt=S.tg[S.k];if(!S.s&&(S.f>(ty=='solo'?25:ty=='long'?20:38)||Math.hypot(G0(S.k).x-pt.x,G0(S.k).y-pt.y)<.01)){S.st2=2;S.f=0;S.tg[S.k]=S.sp;
+  S.hk=S.ak||S.k;S.hops=[];{let cur={x:B.x,y:B.y};const used=new Set([S.k,S.hk]);for(let n=0;n<3;n++){const fin=G0(S.hk),dl=Math.hypot((fin.x-cur.x)*PMX,(fin.y-cur.y)*PMY);if(dl<28)break;const c2=anKeys().filter(q=>q[0]==T&&!used.has(q)&&q!=anGK(T)&&A.pos[q]).map(q=>{const p=A.pos[q],pr=(p.x-cur.x)*dir*PMX,dd=Math.hypot((p.x-cur.x)*PMX,(p.y-cur.y)*PMY);return[q,pr,dd]}).filter(v=>v[1]>6&&v[2]<38&&v[2]>7).sort((a,b)=>b[1]-a[1]);if(!c2.length)break;const q=c2[Math.min(c2.length-1,Math.random()<.5?0:1)][0];used.add(q);S.hops.push(q);cur=A.pos[q]}}
+  S.hops.push(S.hk);S.hw=0;const h=G0(S.hops[0]),dm=Math.hypot((h.x-B.x)*PMX,(h.y-B.y)*PMY);S.s={fx:B.x,fy:B.y,tx:h.x,ty:h.y,t:0,he:0,arc:dm>26?2.5:0,h0:0,v:.55/Math.max(4,dm)};A.kick={k:A.car||S.k,f:A.fr,tx:h.x,ty:h.y};A.car=null;A.lbl='';return true}
+ if(S.st2==1){const hp=S.hops&&S.hops.length?S.hops[0]:S.hk;if(S.s){const h=G0(hp);S.s.tx=h.x;S.s.ty=h.y;S.s.t=Math.min(1,S.s.t+S.s.v*a);const e=S.s.arc>1?S.s.t:S.s.t*(2-S.s.t)*.85+S.s.t*.15;B.x=S.s.fx+(S.s.tx-S.s.fx)*e;B.y=S.s.fy+(S.s.ty-S.s.fy)*e;if(S.s.t>=1){S.s=null;A.car=hp;A.ctl={k:hp,f:A.fr,h:0};if(S.hops&&S.hops.length>1){S.hops.shift();S.hw=R(22,42)}else if(S.hops)S.hops=[]}}
+  else{const h=G0(A.car||S.hk);B.x+=(h.x+dir*.007-B.x)*.2;B.y+=(h.y+.006-B.y)*.2;if(S.hops&&S.hops.length&&(S.hw-=a)<=0){const nx=G0(S.hops[0]),dm=Math.hypot((nx.x-B.x)*PMX,(nx.y-B.y)*PMY);S.s={fx:B.x,fy:B.y,tx:nx.x,ty:nx.y,t:0,he:0,arc:dm>26?2.5:0,h0:0,v:.55/Math.max(4,dm)};A.kick={k:A.car,f:A.fr,tx:nx.x,ty:nx.y};A.car=null}}
+  const pt=S.tg[S.k];if(!S.s&&!(S.hops&&S.hops.length)&&(S.f>(ty=='solo'?25:ty=='long'?20:38)||Math.hypot(G0(S.k).x-pt.x,G0(S.k).y-pt.y)<.01)){S.st2=2;S.f=0;S.tg[S.k]=S.sp;
    if(S.ak){const cross=ty=='head',thr=ty=='bc',tgt=thr?{x:S.sp.x-dir*.01,y:S.sp.y}:S.sp,dm=Math.hypot((tgt.x-B.x)*105,(tgt.y-B.y)*68);S.s={fx:B.x,fy:B.y,tx:tgt.x,ty:tgt.y,t:0,he:cross?1.9:0,arc:cross?R2(5,7):thr?.4:0,h0:0,v:(cross?17:thr?19:16)/60/Math.max(4,dm)};A.kick={k:S.ak,f:A.fr,tx:tgt.x,ty:tgt.y};A.car=null;A.lbl=cross?'Flanke':thr?'Steilpass':''}}
   return true}
  if(S.st2==2){if(S.s){S.s.t=Math.min(1,S.s.t+S.s.v*a);const e=S.s.arc>1?S.s.t:S.s.t*(2-S.s.t)*.8+S.s.t*.2;B.x=S.s.fx+(S.s.tx-S.s.fx)*e;B.y=S.s.fy+(S.s.ty-S.s.fy)*e;S.tg[S.k]={x:S.s.tx,y:S.s.ty};
@@ -642,9 +649,9 @@ function anSeq(){const L=LV,A=L.an,B=A.ball,S=A.seq,T=S.mine?'u':'o',og=T=='u'?'
  else if(S.phz){if(A.car&&A.car==gk){A.T=og;A.hold=R(50,80)}else{A.car=null;A.keepV=1}}
  else{A.T=og;A.car=S.out=='wall'||S.out=='clear'||S.par?anNear(og,B):gk;A.hold=S.cat?R(50,80):40}
  A.dv=null;A.seq=null;A.lbl='';A.drib=null;A.pass=null}
-function anStep(){const L=LV,A=L.an,B=A.ball,ks=anKeys(),S=A.seq;if(!A.ko0&&!S){A.ko0=1;anKO(A,A.T||'u',!A.koW);A.koW=0}A.fr=(A.fr||0)+(L.run?1:0);if(S){A.sqf=1;A.rst=null;A.ch=null}else if(A.sqf){A.sqf=0;if(!A.keepV){B.vx=B.vy=B.vz=0;B.z=(A.s3&&A.s3.bh)||0;B.x=cl(B.x,.01,.99);B.y=cl(B.y,.01,.99)}A.pass=null;A.gkh=A.car&&A.car==anGK(A.car[0])&&(B.z>.5||A.gkhF)?1:0;A.gkhF=0;A.keepV=0;A.dv=null;A.ch=null;A.lp=null}
+function anStep(){const L=LV,A=L.an,B=A.ball,ks=anKeys(),S=A.seq;if(!A.ko0&&!S){A.ko0=1;anKO(A,A.T||'u',!A.koW);A.koW=0}A.fr=(A.fr||0)+(L.run?1:0);if(S){A.sqf=1;A.rst=null;A.ch=null}else if(A.sqf){A.sqf=0;if(!A.keepV){B.vx=B.vy=B.vz=0;B.z=(A.s3&&A.s3.bh)||0;B.x=cl(B.x,.01,.99);B.y=cl(B.y,.01,.99)}A.pass=null;A.gkh=A.car&&A.car==anGK(A.car[0])&&(B.z>.5||A.gkhF)?1:0;A.gkhF=0;A.keepV=0;if(A.dv&&A.dv.p>=1)A.dvl=Object.assign({},A.dv,{f:A.fr});A.dv=null;A.ch=null;A.lp=null}
  if(L.run&&(!L.done||S))S?anSeq():anFlow();
- if(!S&&L.run&&A.car&&Math.random()<.006*asf()){const dT=A.T=='u'?1:-1,cand=ks.filter(k=>k[0]==A.T&&k!=A.car&&k!=anGK(A.T));if(cand.length){const k=pick(cand),b=anBase(k);A.runs=A.runs||{};A.runs[k]={x:cl(b.x+dT*(.07+Math.random()*.08),.05,.95),y:cl(b.y+(.5-b.y)*.3+(Math.random()-.5)*.1,.08,.92),u:A.fr+80+R(0,60)}}}
+ if(!S&&L.run&&A.car&&A.pos[A.car]&&(A.T=='u'?A.pos[A.car].x:1-A.pos[A.car].x)>.42&&Math.random()<.004*asf()){const dT=A.T=='u'?1:-1,cand=ks.filter(k=>k[0]==A.T&&k!=A.car&&k!=anGK(A.T));if(cand.length){const k=pick(cand),b=anBase(k);A.runs=A.runs||{};A.runs[k]={x:cl(b.x+dT*(.07+Math.random()*.08),.05,.95),y:cl(b.y+(.5-b.y)*.3+(Math.random()-.5)*.1,.08,.92),u:A.fr+80+R(0,60)}}}
  const def=A.T=='u'?'o':'u',np=(!S||S.t=='open')?ks.filter(k=>k[0]==def&&k!=anGK(def)).sort((a,b)=>{const p=A.pos[a]||B,q=A.pos[b]||B;return Math.hypot(p.x-B.x,p.y-B.y)-Math.hypot(q.x-B.x,q.y-B.y)}).slice(0,def=='u'&&(G.pr||0)>0?2:1):[];
  ks.forEach(k=>{const p=A.pos[k]||(A.pos[k]=anBase(k));if(!S&&L.run){anMove(A,k,p);return}let t;
   if(S&&S.tg&&S.tg[k])t=S.tg[k];else if(k==A.car&&!A.pass&&A.drib)t=A.drib;else if(A.pass&&k==A.pass.to)t={x:A.pass.tx,y:A.pass.ty};else if(np.includes(k))t={x:B.x,y:B.y};else if(!S&&A.runs&&A.runs[k]&&A.runs[k].u>A.fr)t=A.runs[k];else t=anBase(k);
@@ -778,7 +785,9 @@ function lv3d(wrap,A,B,FX,FY,uk,okt){const T=THREE,L=LV;
   const th=A.thw&&A.thw.k==k?(fr-A.thw.f)/16:9;if(th>=0&&th<1){a0=a1=-2.9+1.9*th;e0=e1=-1.2*(1-th);az=.15}
   if(A.down&&A.down[k]>fr){if(A.tkl&&A.tkl.k==k&&A.tkl.sl&&fr-A.tkl.f>30){pitch=-1.32;lift=.14;l0=1.1;l1=.8;k0=k1=.3;a0=a1=-.5;az=.7}else if(!(A.tkl&&A.tkl.k==k)){pitch=.25;k0=k1=.5}}
   o.g.rotation.x=pitch;
-  if(A.dv&&A.dv.k==k){const pp=A.dv.p,hh=A.dv.h==null?.8:A.dv.h,tX=(FX(A.dv.tx)-.5)*105,tZ=(FY(A.dv.tz)-.5)*68;o.g.rotation.y=Math.atan2(BX-X,BZ-Z)*.5+o.g.rotation.y*.5;const ry=o.g.rotation.y,sg=Math.sign((tX-X)*Math.cos(ry)-(tZ-Z)*Math.sin(ry))||1,e=pp<1?Math.sin(Math.min(1,pp*1.15)*Math.PI/2):1,ang=hh>1.7?1.05:1.4,Hd=hh>1.5?.35+(hh-1.5)*.8:.3;o.g.rotation.z=-sg*ang*e;o.g.position.y=pp<1?Hd*Math.sin(Math.min(1,pp*1.15)*Math.PI/2):Hd*Math.max(0,1-(pp-1)*2.5);o.g.rotation.x=0;a0=a1=-2.8*e;az=.1;l0=.3*e;l1=-.2*e}else{o.g.rotation.z*=.85;o.g.position.y=lift}
+  const DV=A.dv&&A.dv.k==k?A.dv:(A.dvl&&A.dvl.k==k&&fr-A.dvl.f<55?Object.assign({},A.dvl,{p:2+Math.max(0,(fr-A.dvl.f-30)/25)}):null);
+  if(DV&&DV.p<.12){k0=k1=.75;pitch=.3;a0=a1=-.6;az=.5;lift=0}
+  if(DV&&DV.p>=.12){const A2={dv:DV},pp=DV.p>=2?2:DV.p,up=DV.p>2?Math.min(1,DV.p-2):0,hh=DV.h==null?.8:DV.h,tX=(FX(DV.tx)-.5)*105,tZ=(FY(DV.tz)-.5)*68;o.g.rotation.y=Math.atan2(-Math.sign(X)||1,0);const ry=o.g.rotation.y,sg=Math.sign((tX-X)*Math.cos(ry)-(tZ-Z)*Math.sin(ry))||1,e=pp<1?Math.sin(Math.min(1,pp*1.15)*Math.PI/2):1,ang=hh>1.7?1.05:1.4,Hd=hh>1.5?.35+(hh-1.5)*.8:.3;o.g.rotation.z=-sg*ang*e*(1-up);o.g.position.y=pp<1?Hd*Math.sin(Math.min(1,pp*1.15)*Math.PI/2):Hd*Math.max(0,1-(pp-1)*2.5);o.g.rotation.x=0;a0=a1=(hh<.6?-2.1:-2.85)*e*(1-up);e0=e1=-.15;az=hh<.6?.35:.1;l0=.3*e*(1-up);l1=-.2*e*(1-up);k0=.2;k1=.5*e*(1-up)}else{o.g.rotation.z*=.85;o.g.position.y=lift}
   o.legs[0].rotation.x=l0;o.legs[1].rotation.x=l1;if(o.kn){o.kn[0].rotation.x=k0;o.kn[1].rotation.x=k1;o.el[0].rotation.x=e0;o.el[1].rotation.x=e1}o.arms[0].rotation.x=a0;o.arms[1].rotation.x=a1;o.arms[0].rotation.z=-az;o.arms[1].rotation.z=az});
  Object.keys(R3.pl).forEach(k=>{if(!live.has(k))R3.pl[k].g.visible=false});
  {const lb=R3.lb||{x:BX,z:BZ},dx=BX-lb.x,dz=BZ-lb.z,dd=Math.hypot(dx,dz);if(dd>.001&&dd<8){R3.ax.set(dz,0,-dx).normalize();R3.ball.rotateOnWorldAxis(R3.ax,dd/.22)}R3.lb={x:BX,z:BZ}}R3.ball.position.set(BX,.22+S.bh,BZ);R3.bsh.position.set(BX,.02,BZ);R3.bsh.scale.setScalar(1/(1+S.bh*.15));R3.bsh.material.opacity=Math.max(0,.3-S.bh*.12);if(R3.dl){R3.dl.position.set(R3.cx-28,62,36);R3.dl.target.position.set(R3.cx,0,0);R3.dl.target.updateMatrixWorld()}
