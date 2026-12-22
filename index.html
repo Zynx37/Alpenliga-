@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='22.12.2026, 23:58 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='23.12.2026, 00:08 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -512,25 +512,28 @@ function anPass(A,k,c,dir,share,og){const ks=anKeys(),gk=anGK(A.T),B=A.ball,mate
  if(own&&pressed&&k!=gk&&Math.random()<.35){const tx=cl(c.x+dir*R2(.3,.45),.05,.95),ty=cl(c.y+R2(-.25,.25),.08,.92);bKick(A,k,tx,ty,'clear',anNear(A.T,{x:tx,y:ty}),R2(-.15,.15));return}
  const lane=t=>{let m=99;const ax=c.x*PMX,ay=c.y*PMY,dx=t.x*PMX-ax,dy=t.y*PMY-ay,l2=dx*dx+dy*dy||1;opp.forEach(o=>{const p=A.pos[o],px=p.x*PMX,py=p.y*PMY,u=cl(((px-ax)*dx+(py-ay)*dy)/l2,0,1);m=Math.min(m,Math.hypot(ax+dx*u-px,ay+dy*u-py))});return m},
   mk=t=>{let m=99;opp.forEach(o=>{m=Math.min(m,mD(A.pos[o],t))});return m};
- const zn=dir>0?c.x:1-c.x,kob=A.kob&&A.fr-A.kob<400,w=mates.map(q=>{const p=A.pos[q],d=mD(p,c),fw=(p.x-c.x)*dir,ln=lane(p),mm=mk(p);let wt=(q==gk?(zn<.3?.35:.05):1)*Math.exp(-d/(fin?18:15))*(1+(kob?cl(fw*1.5,-.2,.25):zn<.4?cl(fw*2.2,-.3,.5):zn<.66?cl(fw*3.2,-.4,1.1):cl(fw*5,-.6,2.2)));if(d>30&&!A.gkh)wt*=.3;if(ln<1.8)wt*=.12;else if(ln<3.5)wt*=.5;if(mm<2)wt*=.35;if(d<5)wt*=.3;return[q,wt]});
+ const zn=dir>0?c.x:1-c.x,kob=A.kob&&A.fr-A.kob<400,w=mates.map(q=>{const p=A.pos[q],d=mD(p,c),fw=(p.x-c.x)*dir,ln=lane(p),mm=mk(p);let wt=(q==gk?(zn<.32&&pressed&&!(A.dvl&&A.fr-A.dvl.f<90)&&mD(A.pos[gk],c)>9?.3:0):1)*Math.exp(-d/(fin?18:15))*(1+(kob?cl(fw*1.5,-.2,.25):zn<.4?cl(fw*2.2,-.3,.5):zn<.66?cl(fw*3.2,-.4,1.1):cl(fw*5,-.6,2.2)));if(d>30&&!A.gkh)wt*=.3;if(ln<1.8)wt*=.12;else if(ln<3.5)wt*=.5;if(mm<2)wt*=.35;if(d<5)wt*=.3;return[q,wt]});
  const to=wpick(w),tp=A.pos[to],d=mD(tp,c),ln=lane(tp);let md=d>30?(Math.random()<.75?'lob':'ground'):(ln<2.5&&d>14&&Math.random()<.45)?'lob':'ground';if(A.gkh)md=d<25?'throw':'lob';
- const ok=Math.random()<cl(.95+(share-.5)*.3-d*.003-(fin?.06:0)-(pressed?.06:0)-(md=='lob'?.04:0),.62,.98),tv=pVel(tp),T=md=='ground'?d/Math.max(6,(4+d*.13+Math.sqrt(16+d*3.2))/2):md=='throw'?.55+d/32:.7+d/32,
+ const ok=to==gk||Math.random()<cl(.95+(share-.5)*.3-d*.003-(fin?.06:0)-(pressed?.06:0)-(md=='lob'?.04:0),.62,.98),tv=pVel(tp),T=md=='ground'?d/Math.max(6,(4+d*.13+Math.sqrt(16+d*3.2))/2):md=='throw'?.55+d/32:.7+d/32,
   tx=cl(tp.x+(tv.x*T*.8+(md=='ground'?dir*.6:0))/PMX,.02,.98),ty=cl(tp.y+tv.y*T*.8/PMY,.03,.97),err=ok?R2(-.025,.025):(Math.random()<.5?-1:1)*R2(.12,.36),sm=ok?1:(Math.random()<.5?R2(.68,.8):R2(1.2,1.35));
  if(A.gkh&&md=='throw'){A.thw={k,f:A.fr}}bKick(A,k,tx,ty,md,to,err,sm);if(A.pass){A.pass.ok=ok;A.pass.d=d}}
 function anFlow(){const L=LV,A=L.an,B=A.ball,dt=anTS()/60;if(B.vx==null){B.vx=B.vy=B.vz=0;B.z=0}A.down=A.down||{};
  if(A.car&&A.gkh&&A.pos[A.car]){const p=A.pos[A.car],ly=A.dvl&&A.dvl.k==A.car&&A.fr-A.dvl.f<55;B.x=p.x+(A.car[0]=='u'?.003:-.003);B.y=p.y;B.z=ly?.35+.6*Math.max(0,(A.fr-A.dvl.f-35)/20):.95;B.vx=B.vy=B.vz=0}else if(!(A.rst&&A.rst.h))bPhys(B,dt);
+ if(!A.car&&!A.rst){const gl=B.vx<-.3?'u':B.vx>.3?'o':null;if(gl){const lx=gl=='u'?B.x*PMX:(1-B.x)*PMX;if(lx<7&&Math.abs(B.y-.5)*PMY<5.5&&(B.z||0)<2.5){const g=anGK(gl),gp=A.pos[g];if(gp&&!(A.cd&&A.cd.k==g&&A.fr-A.cd.f<14)){const d=mD(gp,B);if(d<3.4){if(d>1.3)A.dvl={k:g,tz:B.y,tx:gp.x,p:1,h:Math.max(.3,B.z||0),f:A.fr-12};gp.x+=(B.x-gp.x)*.6;gp.y+=(B.y-gp.y)*.6;bTake(A,g,true);return}}}}}
  {const gl=B.x<0?'u':B.x>1?'o':null;if(gl&&!A.rst&&Math.abs(B.y-.5)*PMY<3.66&&(B.z||0)<2.44){const g=anGK(gl),gp=A.pos[g];B.x=gl=='u'?.012:.988;B.vx=B.vy=B.vz=0;if(gp){gp.x=B.x+(gl=='u'?.005:-.005);gp.y=cl(B.y,.46,.54)}bTake(A,g,true);return}}
  if(!A.rst&&(B.x<-.004||B.x>1.004||B.y<-.006||B.y>1.006)){anOut(A);return}
  if(A.rst){anRst(A);return}
  if(!A.car){const c0=bCtl(A);if(c0)bTake(A,c0[0],c0[2]);else{anChase(A);return}}
  const k=A.car,c=A.pos[k];if(!k||!c||lvRed(k)){A.car=null;return}
  const dir=A.T=='u'?1:-1,share=A.T=='u'?L.pu:1-L.pu,og=A.T=='u'?'o':'u',pv=pVel(c),spd=Math.hypot(pv.x,pv.y),rt=anTS()/1.82;
- if(!A.drib||A.fr%100==0)A.drib={x:cl(c.x+dir*((dir>0?c.x:1-c.x)<.45?R2(-.01,.04):R2(.03,.09)),.05,.95),y:cl(c.y+R2(-.07,.07),.08,.92)};
+ if(!A.drib||A.fr%100==0)A.drib={x:cl(c.x+dir*((dir>0?c.x:1-c.x)<.45?R2(-.01,.04):R2(.03,.09)),dir>0?.14:.17,dir>0?.83:.86),y:cl(c.y+R2(-.07,.07),.08,.92)};
  if(!A.gkh){const fx=spd>1?pv.x/spd:dir,fy=spd>1?pv.y/spd:0,sp={x:c.x+fx*.5/PMX,y:c.y+fy*.5/PMY},dm=mD(sp,B);
   if(dm>3.6&&mD(c,B)>3.6){A.car=null;A.loose=A.fr;A.cd={k,f:A.fr-10};return}
   if((B.z||0)<.4&&dm<1&&A.fr>=(A.tch||0)){const bv=Math.hypot(B.vx,B.vy),dot=(B.x-c.x)*PMX*fx+(B.y-c.y)*PMY*fy;
    if(spd<1.4){B.vx=(sp.x-B.x)*PMX*2.2;B.vy=(sp.y-B.y)*PMY*2.2;A.tch=A.fr+5}
    else if(bv<spd+.8||dot<.3){const ts=spd*1.15+1.1;B.vx=fx*ts;B.vy=fy*ts;A.tch=A.fr+R(9,16);A.tq={k,f:A.fr}}}}
+ {const og2=A.T=='u'?'o':'u',g=anGK(og2),gp=A.pos[g],lx=(dir>0?1-c.x:c.x)*PMX;if(gp&&!A.gkh&&lx<8&&Math.abs(c.y-.5)*PMY<10){A.gkr=g;if(mD(gp,B)<1.8&&Math.random()<.2*rt){A.dvl={k:g,tz:B.y,tx:gp.x,p:1,h:.3,f:A.fr-12};A.cd={k,f:A.fr};bTake(A,g,true);return}}else A.gkr=null}
+ if((dir>0?c.x>.8:c.x<.2)&&A.hold>20)A.hold=20;if((dir>0?B.x<.12:B.x>.88)&&A.hold>8)A.hold=8;
  if(A.fr%30==0||!A.sup)anSupp(A,k,dir);
  const dk=anNear(og,c),dp=A.pos[dk];A.prs=dk;
  if(dp&&!A.gkh&&!(A.down[dk]>A.fr)&&!(A.tkl&&A.fr-A.tkl.f<45)){const dd=mD(dp,c);
@@ -544,7 +547,7 @@ function anFlow(){const L=LV,A=L.an,B=A.ball,dt=anTS()/60;if(B.vx==null){B.vx=B.
 function anFT(A,k,p){const B=A.ball,gk=k==anGK(k[0]),own=k[0]=='u'?0:1;
  if(A.down&&A.down[k]>A.fr)return[p,0];if(A.dvl&&A.dvl.k==k&&A.fr-A.dvl.f<55)return[p,0];
  if(A.rst){const R0=A.rst;if(R0.t=='ans'){const d=k[0]=='u'?1:-1;if(k==R0.k)return[{x:.5-d*.4/PMX,y:.5},4];if(k==R0.k2)return[{x:.5-d*1.5/PMX,y:.5+9/PMY},4];const b=anBase(k);let x=k[0]=='u'?Math.min(b.x,.47):Math.max(b.x,.53),y=b.y;if(k[0]!=R0.tm){const dx=(x-.5)*PMX,dy=(y-.5)*PMY,dd=Math.hypot(dx,dy);if(dd<10.5){const f2=10.5/(dd||1);x=.5+dx*f2/PMX;y=.5+dy*f2/PMY}}return[{x,y},gk?3:4.6]}return k==R0.k?[B,6]:[anBase(k),3.5]}
- if(k==A.car){if(A.gkh)return[p,0];return mD(p,B)>1.2?[B,7]:[A.drib||p,5.6]}
+ if(A.gkr&&k==A.gkr&&A.car&&A.car[0]!=k[0])return[B,7];if(k==A.car){if(A.gkh)return[p,0];return mD(p,B)>1.2?[B,7]:[A.drib||p,5.6]}
  if(!A.car){if(A.ch&&A.ch[k])return[A.ch[k],A.ch[k].v||8]}
  else if(k[0]!=A.T){const c=A.pos[A.car];if(c&&(k==A.prs||k==A.cov)){const gx=own-c.x,gy=.5-c.y,gl=Math.hypot(gx*PMX,gy*PMY)||1,dd=mD(p,c),off=k==A.prs?(dd>4?1.2:1.5):7;return[{x:c.x+gx/gl*off,y:c.y+gy/gl*off},k==A.prs?(dd>4?7.6:3):6]}}
  else{if(A.sup&&A.sup[k])return[A.sup[k],6.4];if(A.runs&&A.runs[k]&&A.runs[k].u>A.fr)return[A.runs[k],7.6]}
@@ -614,9 +617,9 @@ function anOpen(S,T,og,dir,gk){const L=LV,A=L.an,B=A.ball,a=asf(),G0=k=>A.pos[k]
   S.ap=ap;if(ap&&mates.length){S.ak=[...mates].sort((p,q)=>Math.hypot(G0(p).x-ap.x,G0(p).y-ap.y)-Math.hypot(G0(q).x-ap.x,G0(q).y-ap.y))[0];S.tg[S.ak]=ap}
   S.tg[S.k]=ty=='solo'?{x:gxl-dir*R2(.3,.36),y:R2(.3,.7)}:ty=='long'?{x:sp.x-dir*.05,y:sp.y}:ty=='bc'?{x:gxl-dir*R2(.2,.24),y:cl(sp.y+R2(-.08,.08),.2,.8)}:ty=='head'?{x:sp.x-dir*.04,y:sp.y+(ap&&ap.y<.5?.06:-.06)}:{x:sp.x-dir*.05,y:sp.y+R2(-.06,.06)};
   S.hk=S.ak||S.k;S.hops=[];{let cur={x:B.x,y:B.y};const used=new Set([S.k,S.hk]);for(let n=0;n<3;n++){const fin=G0(S.hk),dl=Math.hypot((fin.x-cur.x)*PMX,(fin.y-cur.y)*PMY);if(dl<28)break;const c2=anKeys().filter(q=>q[0]==T&&!used.has(q)&&q!=anGK(T)&&A.pos[q]).map(q=>{const p=A.pos[q],pr=(p.x-cur.x)*dir*PMX,dd=Math.hypot((p.x-cur.x)*PMX,(p.y-cur.y)*PMY);return[q,pr,dd]}).filter(v=>v[1]>6&&v[2]<38&&v[2]>7).sort((a,b)=>b[1]-a[1]);if(!c2.length)break;const q=c2[Math.min(c2.length-1,Math.random()<.5?0:1)][0];used.add(q);S.hops.push(q);cur=A.pos[q]}}
-  S.hops.push(S.hk);S.hw=0;const h=G0(S.hops[0]),dm=Math.hypot((h.x-B.x)*PMX,(h.y-B.y)*PMY);S.s={fx:B.x,fy:B.y,tx:h.x,ty:h.y,t:0,he:0,arc:dm>26?2.5:0,h0:0,v:.55/Math.max(4,dm)};A.kick={k:A.car||S.k,f:A.fr,tx:h.x,ty:h.y};A.car=null;A.lbl='';return true}
+  S.hops.push(S.hk);S.hw=0;const h=G0(S.hops[0]),dm=Math.hypot((h.x-B.x)*PMX,(h.y-B.y)*PMY);S.s={fx:B.x,fy:B.y,tx:h.x,ty:h.y,t:0,he:0,arc:dm>18?R2(3,5):0,h0:0,v:dm>18?.0433/(.7+dm/32):.55/Math.max(4,dm)};A.kick={k:A.car||S.k,f:A.fr,tx:h.x,ty:h.y};A.car=null;A.lbl='';return true}
  if(S.st2==1){const hp=S.hops&&S.hops.length?S.hops[0]:S.hk;if(S.s){const h=G0(hp);S.s.tx=h.x;S.s.ty=h.y;S.s.t=Math.min(1,S.s.t+S.s.v*a);const e=S.s.arc>1?S.s.t:S.s.t*(2-S.s.t)*.85+S.s.t*.15;B.x=S.s.fx+(S.s.tx-S.s.fx)*e;B.y=S.s.fy+(S.s.ty-S.s.fy)*e;if(S.s.t>=1){S.s=null;A.car=hp;A.ctl={k:hp,f:A.fr,h:0};B.vx=B.vy=B.vz=0;B.z=0;if(S.hops&&S.hops.length>1){S.hops.shift();S.hw=R(22,42)}else if(S.hops)S.hops=[]}}
-  else{seqDrib(A,A.car||S.hk,dir);if(S.hops&&S.hops.length&&(S.hw-=a)<=0){const nx=G0(S.hops[0]),dm=Math.hypot((nx.x-B.x)*PMX,(nx.y-B.y)*PMY);S.s={fx:B.x,fy:B.y,tx:nx.x,ty:nx.y,t:0,he:0,arc:dm>26?2.5:0,h0:0,v:.55/Math.max(4,dm)};A.kick={k:A.car,f:A.fr,tx:nx.x,ty:nx.y};A.car=null}}
+  else{seqDrib(A,A.car||S.hk,dir);if(S.hops&&S.hops.length&&(S.hw-=a)<=0){const nx=G0(S.hops[0]),dm=Math.hypot((nx.x-B.x)*PMX,(nx.y-B.y)*PMY);S.s={fx:B.x,fy:B.y,tx:nx.x,ty:nx.y,t:0,he:0,arc:dm>18?R2(3,5):0,h0:0,v:dm>18?.0433/(.7+dm/32):.55/Math.max(4,dm)};A.kick={k:A.car,f:A.fr,tx:nx.x,ty:nx.y};A.car=null}}
   const pt=S.tg[S.k];if(!S.s&&!(S.hops&&S.hops.length)&&(S.f>(ty=='solo'?25:ty=='long'?20:38)||Math.hypot(G0(S.k).x-pt.x,G0(S.k).y-pt.y)<.01)){S.st2=2;S.f=0;S.tg[S.k]=S.sp;
    if(S.ak&&ty=='head'){shCross(A,S,S.ak,S.k,T,R2(.95,1.2));S.sh.dts=.9;A.lbl='Flanke'}else if(S.ak){const cross=ty=='head',thr=ty=='bc',tgt=thr?{x:S.sp.x-dir*.01,y:S.sp.y}:S.sp,dm=Math.hypot((tgt.x-B.x)*105,(tgt.y-B.y)*68);S.s={fx:B.x,fy:B.y,tx:tgt.x,ty:tgt.y,t:0,he:cross?1.9:0,arc:cross?R2(5,7):thr?.4:0,h0:0,v:(cross?17:thr?30:26)/60/Math.max(4,dm)};A.kick={k:S.ak,f:A.fr,tx:tgt.x,ty:tgt.y};A.car=null;A.lbl=cross?'Flanke':thr?'Steilpass':''}}
   return true}
