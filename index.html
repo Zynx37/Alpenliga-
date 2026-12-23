@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='23.12.2026, 22:38 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='23.12.2026, 22:39 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -641,7 +641,7 @@ function anOpen(S,T,og,dir,gk){const L=LV,A=L.an,B=A.ball,a=asf(),G0=k=>A.pos[k]
     S.s={fx:B.x,fy:B.y,tx:tgt.x,ty:tgt.y,t:0,he:cross?1.9:0,arc:cross?R2(5,7):thr?.4:0,h0:0,v:vv};A.kick={k:S.ak,f:A.fr,tx:tgt.x,ty:tgt.y};A.car=null;A.lbl=cross?'Flanke':thr?'Steilpass':''}}
   return true}
  if(S.st2==2){if(S.sh&&S.sh.res=='cross'){if(shStep(A,S))return true;S.lastH=B.z;A.car=S.k;S.st2=3;S.f=0;S.rdy=0;return true}if(S.s){if((S.s.w=S.s.w==null?6:S.s.w)>0){S.s.w--;return true}S.s.t=Math.min(1,S.s.t+S.s.v*a);const e=S.s.arc>1?S.s.t:S.s.t*(2-S.s.t)*.8+S.s.t*.2;B.x=S.s.fx+(S.s.tx-S.s.fx)*e;B.y=S.s.fy+(S.s.ty-S.s.fy)*e;S.tg[S.k]={x:S.s.tx,y:S.s.ty};
-   if(S.s.t>=1){S.lastH=S.s.he;S.s=null;A.car=S.k;B.vx=B.vy=B.vz=0;B.z=0;A.ctl={k:S.k,f:A.fr,h:0};S.st2=3;S.f=0;S.rdy=ty=='head'?0:ty=='bc'?6:10}return true}
+   if(S.s.t>=1){S.lastH=S.s.he;S.s=null;A.car=S.k;B.vx=B.vy=B.vz=0;B.z=0;A.ctl={k:S.k,f:A.fr,h:0};S.st2=3;S.f=0;S.rdy=ty=='head'?0:ty=='bc'?3:5}return true}
   const sh=G0(S.k);A.car=S.k;seqDrib(A,S.k,dir);
   if(Math.hypot(sh.x-S.sp.x,sh.y-S.sp.y)<.012||S.f>(ty=='solo'?270:200)){S.st2=3;S.f=0;S.rdy=ty=='long'?4:0}return true}
  if(S.st2==3){{const sh=G0(S.k),dB=Math.hypot((sh.x-B.x)*1.55,sh.y-B.y);if(dB>(ty=='head'?.02:.013)&&S.f<90){S.tg[S.k]={x:B.x,y:B.y};S.f0=S.f;return true}if(dB>.045&&(S.rt||0)<3){S.rt=(S.rt||0)+1;const dm=Math.hypot((sh.x-B.x)*PMX,(sh.y-B.y)*PMY);const nk=anKeys().filter(q=>q[0]==T&&q!=anGK(T)&&A.pos[q]).sort((p,q)=>mD(A.pos[p],B)-mD(A.pos[q],B))[0];S.s={fx:B.x,fy:B.y,tx:sh.x,ty:sh.y,t:0,he:0,arc:dm>25?R2(3,5):0,h0:0,v:Math.min(.08,(dm>25?20:15)/60/Math.max(4,dm))};A.kick={k:nk||S.k,f:A.fr,tx:sh.x,ty:sh.y};A.car=null;S.st2=2;S.f=0;return true}if(S.f0!=null){S.rdy+=S.f0;S.f0=null}}if(S.f<S.rdy){if(ty!='head')seqDrib(A,S.k,dir);return true}
