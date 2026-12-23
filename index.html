@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='23.12.2026, 23:07 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='23.12.2026, 23:09 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -500,7 +500,7 @@ function anOut(A){const B=A.ball,side=B.y<0||B.y>1,tm=A.lt=='u'?'o':'u',b0={x:cl
  else{const gs=B.x<0?'u':'o',o2=gs=='u'?'o':'u';if(A.lt==gs){B.x=gs=='u'?.004:.996;B.y=B.y<.5?.004:.996;A.rst={t:'eck',tm:o2,k:anNear(o2,B),f:A.fr,h:0}}else{B.x=gs=='u'?.05:.95;B.y=cl(B.y,.4,.6);A.rst={t:'ab',tm:gs,k:anGK(gs),f:A.fr,h:0}}}
  A.rst.bt={x0:b0.x,y0:b0.y,x1:B.x,y1:B.y,t:0,d:Math.max(1,mD(b0,B)),h:(b0.x<0||b0.x>1)&&Math.abs(b0.y-.5)*PMY<5?4.6:0};B.x=b0.x;B.y=b0.y;A.car=null;A.pass=null;A.ch=null;A.T=A.rst.tm}
 function anRst(A){const R0=A.rst,B=A.ball,p=A.pos[R0.k];if(!p||lvRed(R0.k)){R0.k=anNear(R0.tm,B);return}
- if(R0.bt&&R0.bt.t<1){const q=R0.bt;q.t=Math.min(1,q.t+(anTS()/60)/Math.max(.8,q.d/14));const e=q.t*q.t*(3-2*q.t);B.x=q.x0+(q.x1-q.x0)*e;B.y=q.y0+(q.y1-q.y0)*e;B.z=Math.max(Math.min(5,q.d*.12),q.h||0)*4*q.t*(1-q.t);B.vx=B.vy=B.vz=0;if(q.t>=1)B.z=0;return}
+ if(R0.bt&&R0.bt.t<1){const q=R0.bt;q.t=Math.min(1,q.t+(anTS()/60)/Math.max(.7,q.d/19));const e=q.t*q.t*(3-2*q.t);B.x=q.x0+(q.x1-q.x0)*e;B.y=q.y0+(q.y1-q.y0)*e;B.z=Math.max(Math.min(5,q.d*.12),q.h||0)*4*q.t*(1-q.t);B.vx=B.vy=B.vz=0;if(q.t>=1)B.z=0;return}
  if(R0.t=='ans'){B.vx=B.vy=B.vz=0;if(!R0.h){B.x=.5;B.y=.5;B.z=0;if(mD(p,B)>.9&&A.fr-R0.f>500){p.x+=(B.x-.4*(R0.tm=='u'?1:-1)/PMX-p.x)*.05;p.y+=(B.y-p.y)*.05}if(mD(p,B)<.9&&A.fr-R0.f>120)R0.h=A.fr;return}if(A.fr-R0.h<40)return;const d=R0.tm=='u'?1:-1;{const p2=R0.k2&&A.pos[R0.k2];if(p2&&!lvRed(R0.k2)&&mD(p2,B)<4){A.koB={k:R0.k2,f:A.fr};A.kob=A.fr;bKick(A,R0.k,p2.x,p2.y,'ground',R0.k2,0,.75);A.koX={k:R0.k,f:A.fr+70};return}}const tg={x:.5-d*R2(.17,.27),y:.5+R2(-.14,.14)},ms=anKeys().filter(q=>q[0]==R0.tm&&q!=R0.k&&q!=R0.k2&&q!=anGK(R0.tm)&&A.pos[q]&&(A.pos[q].x-.5)*d<-.06).sort((a,b)=>mD(A.pos[a],tg)-mD(A.pos[b],tg)),to=ms[0];A.kob=A.fr;if(!to){A.rst=null;return}const tp=A.pos[to];bKick(A,R0.k,tp.x,tp.y,'ground',to,R2(-.02,.02));return}
  if(!R0.h){if(mD(p,B)<.8||A.fr-R0.f>420)R0.h=A.fr;return}
  B.x=p.x;B.y=p.y;B.z=R0.t=='ein'?2.05:0;if(A.fr-R0.h<45)return;const tm=R0.tm,dir=tm=='u'?1:-1;
@@ -658,7 +658,7 @@ function anSeq(){const L=LV,A=L.an,B=A.ball,S=A.seq,T=S.mine?'u':'o',og=T=='u'?'
   else if(S.t=='co'){anCoSetup(S,T,og,dir,gx,gk);S.tg[S.k]={x:S.spot.x-dir*2.1/PMX,y:S.spot.y+(S.cy<.5?1:-1)*1.9/PMY}}
   else{S.tg[S.k]={x:T=='u'?.8+Math.random()*.07:.2-Math.random()*.07,y:.33+Math.random()*.34};A.lbl=''}
   if(S.spot){S.bf={x:B.x,y:B.y,t:0,d:Math.max(1,mD(B,S.spot))}}S.ph=1;S.f=0;return}
- if(S.ph==1&&S.bf&&S.bf.t<1){const q=S.bf;q.t=Math.min(1,q.t+(anTS()/60)/Math.max(.7,q.d/17));const e=q.t*q.t*(3-2*q.t);B.x=q.x+(S.spot.x-q.x)*e;B.y=q.y+(S.spot.y-q.y)*e;B.z=Math.min(4,q.d*.08)*4*q.t*(1-q.t);if(q.t>=1){B.z=0;S.f=Math.min(S.f,20)}return}
+ if(S.ph==1&&S.bf&&S.bf.t<1){const q=S.bf;q.t=Math.min(1,q.t+(anTS()/60)/Math.max(.6,q.d/24));const e=q.t*q.t*(3-2*q.t);B.x=q.x+(S.spot.x-q.x)*e;B.y=q.y+(S.spot.y-q.y)*e;B.z=Math.min(4,q.d*.08)*4*q.t*(1-q.t);if(q.t>=1){B.z=0;S.f=Math.min(S.f,20)}return}
  if(S.ph==1){if(S.t=='open'){seqDrib(A,S.k,dir);const t=S.tg[S.k];if(Math.hypot(sh.x-t.x,sh.y-t.y)<.012||S.f>(L.spd<=200?40:70)){S.ph=2;S.f=0}}
   else if(!S.ru){if(S.f>(L.spd<=200?45:S.t=='co'?115:S.t=='pen'?85:75)){S.ru=1;S.f0=S.f;S.tg[S.k]={x:S.spot.x-dir*.45/PMX,y:S.spot.y+(S.t=='co'?(S.cy<.5?.25:-.25)/PMY:0)}}}
   else if(mD(sh,S.tg[S.k])<.35||S.f-S.f0>160){S.ph=2;S.f=0;S.ru=0}return}
