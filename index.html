@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='23.12.2026, 21:03 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='23.12.2026, 21:09 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -826,10 +826,10 @@ const corner=(cx,cz,a0,N,near)=>{const d=.82,h=.44,SG=14,V=[],I=[];let vi=0;cons
   x.strokeStyle='rgba(120,124,130,.55)';x.lineWidth=2;for(let i=0;i<10;i++){x.beginPath();x.moveTo(i*W/10,H*.18);x.bezierCurveTo(i*W/10+40,H*.4,i*W/10-40,H*.6,i*W/10,H*.82);x.stroke()}x.fillStyle='#c8102e';x.font='bold 34px sans-serif';x.fillText('ALPENLIGA',W*.36,H*.53)}),ball=new T.Mesh(new T.SphereGeometry(.22,hq?48:24,hq?32:16),hq?new T.MeshStandardMaterial({map:btx,roughness:.32,metalness:0}):new T.MeshLambertMaterial({map:btx}));btx.anisotropy=4;ball.castShadow=true;sc.add(ball);const bsh=new T.Mesh(new T.CircleGeometry(.3,12),new T.MeshBasicMaterial({color:0,transparent:true,opacity:.35}));bsh.rotation.x=-Math.PI/2;bsh.position.y=.02;sc.add(bsh);
  const cam=new T.PerspectiveCamera(38,1.7,.5,400);return{sc,cam,ball,bsh,dl,fan:sc.userData.fan,ads:sc.userData.ads||[],cr:sc.userData.cr||[],nets:sc.userData.nets||[],pl:{},cx:0,cl:new T.Vector3(0,0,0),ax:new T.Vector3(1,0,0)}}
 function r3NumMat(dark){const k=dark?'nmD':'nmW';if(R3&&R3[k])return R3[k];const t=cTex(1024,1024,(x,W,H)=>{x.fillStyle=dark?'#111':'#fff';x.font='bold 74px sans-serif';x.textAlign='center';x.textBaseline='middle';for(let n=0;n<100;n++)x.fillText(String(n),(n%10)*102.4+51.2,Math.floor(n/10)*102.4+54)});const m=new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false});m.userData.sh=1;if(R3&&R3.tier==2){t.encoding=THREE.sRGBEncoding}if(R3)R3[k]=m;return m}
-function mkPl3(c1,c2,sk,hr,no,gk,tier,hs){const T=THREE,Q=tier==2?2:1,hq=tier==2,lin=tier==2,g=new T.Group(),parts=[];
+function mkPl3(c1,c2,sk,hr,no,gk,tier,hs){const T=THREE,Q=tier==2?1.8:1,hq=tier==2,lin=tier==2,g=new T.Group(),parts=[];
  const BOOTS=['#111','#f4f4f4','#ff3b30','#ffcc00','#00c47a','#ff2d95','#1e88ff','#ff7a00'],col=c=>{const k=new T.Color(c);if(lin)k.convertSRGBToLinear();return k},btc=col(BOOTS[((hs||0)>>2)%BOOTS.length]),shc=col(gk||c1),pac=col(gk?'#222':(c2||'#fff')),soc=col(gk?'#222':c2),skc=col(sk),hrc=col(hr),blk=col('#111'),wh=col('#f2f2f2'),glc=col('#e6e6e6');
  const M4=(x,y,z,rx,ry,rz,sx,sy,sz)=>new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx||0,ry||0,rz||0)),new T.Vector3(sx||1,sy||1,sz||1));
- const P=(geo,c,b,m)=>{const q=geo.index?geo.toNonIndexed():geo;if(m)q.applyMatrix4(m);parts.push([q,c,b])};
+ const P=(geo,c,b,m)=>{const q=geo;if(m)q.applyMatrix4(m);parts.push([q,c,b])};
  const LA=(pts,seg,c,b,m)=>P(new T.LatheGeometry(pts.map(([r,y])=>new T.Vector2(r,y)),seg),c,b,m),hv=(hs||0)%6,bd=((hs||0)>>3)%10<3&&!gk;
  LA([[.001,.87],[.222,.87],[.226,.91],[.21,1.0],[.21,1.1],[.228,1.22],[.247,1.33],[.256,1.41],[.24,1.47],[.19,1.515],[.11,1.545],[.04,1.556],[.001,1.558]],14*Q,shc,1,M4(0,0,.012,0,0,0,1,1,.6));
  [-1,1].forEach(sd=>P(new T.SphereGeometry(.094,10*Q,8*Q),shc,1,M4(sd*.245,1.452,0,0,0,0,1,.82,.88)));
@@ -857,14 +857,14 @@ function mkPl3(c1,c2,sk,hr,no,gk,tier,hs){const T=THREE,Q=tier==2?2:1,hq=tier==2
   LA([[.001,1.2],[.046,1.205],[.053,1.25],[.058,1.33],[.06,1.43],[.001,1.44]],8*Q,gk?shc:skc,Ar,M4(ax,0,0));
   LA([[.001,.955],[.036,.96],[.042,1.0],[.05,1.09],[.051,1.17],[.046,1.215],[.001,1.22]],8*Q,gk?shc:skc,Ar+1,M4(ax,0,0));
   if(gk)P(new T.BoxGeometry(.105,.15,.06),glc,Ar+1,M4(ax,.9,0));else{P(new T.SphereGeometry(.045,8*Q,6*Q),skc,Ar+1,M4(ax,.915,.008,0,0,0,.85,1.35,.65));P(new T.SphereGeometry(.018,5,4),skc,Ar+1,M4(ax-sd*.012,.935,.04,0,0,0,1,1.6,1))}});
- let nv=0;parts.forEach(p=>nv+=p[0].attributes.position.count);const pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),cl=new Float32Array(nv*3),si=new Uint16Array(nv*4),sw=new Float32Array(nv*4);let o=0;
+ let nv=0,ni=0;parts.forEach(p=>{nv+=p[0].attributes.position.count;ni+=p[0].index?p[0].index.count:p[0].attributes.position.count});const idx=nv>65535?new Uint32Array(ni):new Uint16Array(ni);{let io=0,vo=0;parts.forEach(([q])=>{const c=q.attributes.position.count;if(q.index){const ia=q.index.array;for(let i=0;i<ia.length;i++)idx[io++]=ia[i]+vo}else for(let i=0;i<c;i++)idx[io++]=i+vo;vo+=c})}const pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),cl=new Float32Array(nv*3),si=new Uint16Array(nv*4),sw=new Float32Array(nv*4);let o=0;
  parts.forEach(([q,c,b])=>{const pa=q.attributes.position,na=q.attributes.normal;for(let v=0;v<pa.count;v++,o++){pos[o*3]=pa.getX(v);pos[o*3+1]=pa.getY(v);pos[o*3+2]=pa.getZ(v);nor[o*3]=na.getX(v);nor[o*3+1]=na.getY(v);nor[o*3+2]=na.getZ(v);const yy=pa.getY(v),ao=.72+.28*Math.min(1,Math.max(0,yy/1.5))-(Math.abs(pa.getX(v))<.17&&yy>1.25&&yy<1.45&&na.getY(v)<-.3?.15:0);cl[o*3]=c.r*ao;cl[o*3+1]=c.g*ao;cl[o*3+2]=c.b*ao;const xx=pa.getX(v),ax2=Math.abs(xx),sdi=xx<0?0:1;let b2=b,w2=0;const cw=(a,d)=>Math.max(0,Math.min(.5,a/d));
    if(b==3||b==6){if(yy<.56){b2=b+1;w2=cw(.56-yy,.24)}else if(yy>.74){b2=0;w2=cw(yy-.74,.24)}}else if(b==4||b==7){if(yy>.33){b2=b-1;w2=cw(yy-.33,.22)}else if(yy<.09){b2=b+1;w2=cw(.09-yy,.14)}}else if(b==5||b==8){if(yy>.06){b2=b-1;w2=cw(yy-.06,.1)}}
    else if(b==9||b==11){if(yy<1.31){b2=b+1;w2=cw(1.31-yy,.2)}else if(yy>1.43){b2=1;w2=Math.min(.35,cw(yy-1.43,.1))}}else if(b==10||b==12){if(yy>1.12){b2=b-1;w2=cw(yy-1.12,.2)}}
    else if(b==1){if(ax2>.16&&yy>1.36){b2=sdi?11:9;w2=Math.min(.3,cw(ax2-.16,.2)*cw(yy-1.36,.12)*4)}else if(yy<.95&&ax2>.03){b2=sdi?6:3;w2=Math.min(.3,cw(.95-yy,.14))}}
    else if(b==0){if(yy<.86&&ax2>.02){b2=sdi?6:3;w2=cw(.86-yy,.12)}}
    si[o*4]=b;si[o*4+1]=b2;sw[o*4]=1-w2;sw[o*4+1]=w2}q.dispose()});
- const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('normal',new T.BufferAttribute(nor,3));geo.setAttribute('color',new T.BufferAttribute(cl,3));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.BufferAttribute(sw,4));
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('normal',new T.BufferAttribute(nor,3));geo.setAttribute('color',new T.BufferAttribute(cl,3));geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));geo.setAttribute('skinWeight',new T.BufferAttribute(sw,4));geo.setIndex(new T.BufferAttribute(idx,1));
  const bones=[],mk=(i,par,x,y,z)=>{const b=new T.Bone();b.position.set(x,y,z);if(par!=null)bones[par].add(b);bones[i]=b};mk(0,null,0,0,0);mk(1,0,0,0,0);mk(2,0,0,1.56,0);
  [-1,1].forEach((sd,j)=>{const L=3+j*3;mk(L,0,sd*.1,.86,0);mk(L+1,L,0,-.43,0);mk(L+2,L+1,0,-.41,0);const Ar=9+j*2;mk(Ar,0,sd*.28,1.47,0);mk(Ar+1,Ar,0,-.26,0)});
  let mat=R3&&R3.pm;if(!mat){mat=hq?new T.MeshStandardMaterial({vertexColors:true,roughness:.68,metalness:0,skinning:true}):new T.MeshLambertMaterial({vertexColors:true,skinning:true});mat.userData.sh=1;if(R3)R3.pm=mat}
