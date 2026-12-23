@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='23.12.2026, 17:41 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='23.12.2026, 17:48 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -485,7 +485,7 @@ function bTake(A,k,gkc){const B=A.ball,p=A.pos[k],z=B.z||0,share=k[0]=='u'?LV.pu
  if(gkc){A.car=k;A.T=k[0];A.gkh=1;B.vx=B.vy=B.vz=0;A.hold=R(50,90);A.drib=null;return}
  const q=cl(.955+(share-.5)*.15+(anAt(A,k).ft-12)*.006-(z>1.85?.1:z>.55?.04:0)-Math.hypot(B.vx,B.vy)*.003,.7,.99);
  if(Math.random()>q){const a=Math.random()*Math.PI*2,sp=R2(3,7);B.vx=Math.cos(a)*sp;B.vy=Math.sin(a)*sp;B.vz=z>.3?1:R2(.5,2.5);A.car=null;A.cd={k,f:A.fr};A.loose=A.fr;return}
- const pv=pVel(p),dir=k[0]=='u'?1:-1;B.vx=pv.x+dir*.8;B.vy=pv.y;if(z<.55){B.vz=0;B.z=0}else B.vz=Math.min(0,B.vz)*.2;
+ const pv=pVel(p),dir=k[0]=='u'?1:-1;B.vx=pv.x*.92+B.vx*.14+dir*.5;B.vy=pv.y*.92+B.vy*.14;if(z<.55){B.vz=0;B.z=0}else B.vz=Math.min(0,B.vz)*.2;
  A.car=k;A.T=k[0];A.tch=A.fr+8;{const zn=k[0]=='u'?p.x:1-p.x;A.hold=zn<.45?R(50,100):zn<.7?R(35,75):R(25,55)}A.drib=null;A.gkh=0}
 function anChase(A){const Q=A.pass,B=A.ball;let path,i0;if(Q&&A.fr-Q.f<Q.path.length-10){path=Q.path;i0=A.fr-Q.f}else{if(!A.lp||A.fr-A.lp.f>=10)A.lp={f:A.fr,path:bPath(B,160)};path=A.lp.path;i0=A.fr-A.lp.f}
  const ch={},spm=8*anTS()/60,icp=k=>{const p=A.pos[k];if(!p)return{x:B.x,y:B.y,j:999};for(let j=i0;j<path.length;j+=2){const q=path[j];if(q.z>2.4)continue;if(mD(p,q)<=(j-i0)*spm+.6)return{x:q.x,y:q.y,j:j-i0}}const q=path[path.length-1];return{x:q.x,y:q.y,j:999}};
@@ -520,7 +520,7 @@ function anPass(A,k,c,dir,share,og){const ks=anKeys(),gk=anGK(A.T),B=A.ball,mate
  if(A.gkh&&md=='throw'){A.thw={k,f:A.fr}}bKick(A,k,tx,ty,md,to,err,sm);if(A.pass){A.pass.ok=ok;A.pass.d=d}}
 function anFlow(){const L=LV,A=L.an,B=A.ball,dt=anTS()/60;if(B.vx==null){B.vx=B.vy=B.vz=0;B.z=0}A.down=A.down||{};
  if(A.car&&A.gkh&&A.pos[A.car]){const p=A.pos[A.car],ly=A.dvl&&A.dvl.k==A.car&&A.fr-A.dvl.f<55;B.x=p.x+(A.car[0]=='u'?.003:-.003);B.y=p.y;B.z=ly?.35+.6*Math.max(0,(A.fr-A.dvl.f-35)/20):.95;B.vx=B.vy=B.vz=0}else if(!(A.rst&&A.rst.h))bPhys(B,dt);
- if(!A.car&&!A.rst){const gl=B.vx<-.3?'u':B.vx>.3?'o':null;if(gl){const lx=gl=='u'?B.x*PMX:(1-B.x)*PMX;if(lx<7&&Math.abs(B.y-.5)*PMY<5.5&&(B.z||0)<2.5){const g=anGK(gl),gp=A.pos[g];if(gp&&!(A.cd&&A.cd.k==g&&A.fr-A.cd.f<14)){const d=mD(gp,B);if(d<3.4){if(d>1.3)A.dvl={k:g,tz:B.y,tx:gp.x,p:1,h:Math.max(.3,B.z||0),f:A.fr-12,y0:gp.y};gp.x+=(B.x-gp.x)*.6;gp.y+=(B.y-gp.y)*.6;bTake(A,g,true);return}}}}}
+ if(!A.car&&!A.rst){const gl=B.vx<-.3?'u':B.vx>.3?'o':null;if(gl){const lx=gl=='u'?B.x*PMX:(1-B.x)*PMX;if(lx<7&&Math.abs(B.y-.5)*PMY<5.5&&(B.z||0)<2.5){const g=anGK(gl),gp=A.pos[g];if(gp&&!(A.cd&&A.cd.k==g&&A.fr-A.cd.f<14)){const d=mD(gp,B);if(d<1.8){if(d>1.05)A.dvl={k:g,tz:B.y,tx:gp.x,p:1,h:Math.max(.3,B.z||0),f:A.fr-12,y0:gp.y};bTake(A,g,true);return}}}}}
  {const gl=B.x<0?'u':B.x>1?'o':null;if(gl&&!A.rst&&Math.abs(B.y-.5)*PMY<3.66&&(B.z||0)<2.44){const g=anGK(gl),gp=A.pos[g];B.x=gl=='u'?.012:.988;B.vx=B.vy=B.vz=0;if(gp){gp.x=B.x+(gl=='u'?.005:-.005);gp.y=cl(B.y,.46,.54)}bTake(A,g,true);return}}
  if(!A.rst&&(B.x<-.004||B.x>1.004||B.y<-.006||B.y>1.006)){anOut(A);return}
  if(A.rst){anRst(A);return}
@@ -612,11 +612,11 @@ function shStep(A,S){const h=S.sh,B=A.ball,gk=h.gk,gp=gk&&A.pos[gk],sm=h.res&&h.
  return false}
 function seqDrib(A,k,dir){const B=A.ball,c=A.pos[k];if(!c)return;const pv=pVel(c),spd=Math.hypot(pv.x,pv.y),fx=spd>1?pv.x/spd:dir,fy=spd>1?pv.y/spd:0;
  if(A.sdk!==k){A.sdk=k;A.sd0=A.fr}const per=spd>1.2?Math.max(9,22-spd*1.4):1e9;let u=(A.fr-A.sd0)/per;if(u>=1){A.sd0=A.fr;u=0;A.tqf=1-(A.tqf||0);A.tq={k,f:A.fr,ft:A.tqf}}
- const off=spd>1.2?.35+.7*u:.45,tx=c.x+fx*off/PMX,ty=c.y+fy*off/PMY;B.x+=(tx-B.x)*.45;B.y+=(ty-B.y)*.45;B.z=Math.max(0,(B.z||0)*.7);B.vx=pv.x;B.vy=pv.y;B.vz=0}
+ const off=spd>1.2?.35+.7*u:.45,tx=c.x+fx*off/PMX,ty=c.y+fy*off/PMY,ddm=Math.hypot((tx-B.x)*PMX,(ty-B.y)*PMY),stp=Math.min(ddm*.45,.42);if(ddm>1e-4){B.x+=(tx-B.x)*stp/ddm;B.y+=(ty-B.y)*stp/ddm}B.z=Math.max(0,(B.z||0)*.7);B.vx=pv.x;B.vy=pv.y;B.vz=0}
 function anOpen(S,T,og,dir,gk){const L=LV,A=L.an,B=A.ball,a=asf(),G0=k=>A.pos[k]||B,R2=(x,y)=>Math.random()*(y-x)+x,ty=S.ty||'box',gxl=T=='u'?1:0;
  if(!S.st2&&!S.won){S.won=1;const own=A.car?A.car[0]:A.rst?A.rst.tm:A.pass&&A.pass.from?A.pass.from[0]:null;if(own!==T){const wk=anKeys().filter(q=>q[0]==T&&q!=anGK(T)&&A.pos[q]&&!lvRed(q)).sort((a,b)=>mD(A.pos[a],B)-mD(A.pos[b],B))[0];if(wk){S.wk=wk;S.wc=A.car&&A.car[0]!=T?A.car:null;S.st2=-1;S.f=0;S.tg={};A.rst=null;A.pass=null;A.lbl='';return true}}}
  if(S.st2==-1){const wp=A.pos[S.wk];if(!wp){S.st2=0;return true}const c=S.wc&&A.pos[S.wc];if(c){seqDrib(A,S.wc,T=='u'?-1:1);S.tg[S.wc]={x:cl(c.x-dir*.012,.03,.97),y:c.y}}else{if(B.vx==null)B.vx=B.vy=B.vz=0;bPhys(B,anTS()/60);B.z=Math.max(0,B.z||0)}S.tg[S.wk]={x:B.x,y:B.y};
-  if(mD(wp,B)<(c?1.5:.9)||S.f>170){if(c)A.tkl={k:S.wk,f:A.fr,sl:Math.random()<.3,win:true,c:S.wc};else A.ctl={k:S.wk,f:A.fr,h:B.z||0};A.car=S.wk;A.T=T;B.vx=B.vy=B.vz=0;B.z=0;delete S.tg[S.wk];if(S.wc)delete S.tg[S.wc];S.st2=0;S.f=0;S.hw2=A.fr+R(20,35)}return true}
+  if(c&&S.f>60)S.tg[S.wc]={x:c.x,y:c.y};if(mD(wp,B)<(c?1.5:.9)||S.f>420){if(c)A.tkl={k:S.wk,f:A.fr,sl:Math.random()<.3,win:true,c:S.wc};else A.ctl={k:S.wk,f:A.fr,h:B.z||0};A.car=S.wk;A.T=T;B.vx=B.vy=B.vz=0;B.z=0;delete S.tg[S.wk];if(S.wc)delete S.tg[S.wc];S.st2=0;S.f=0;S.hw2=A.fr+R(20,35)}return true}
  if(!S.st2&&S.hw2&&A.fr<S.hw2){seqDrib(A,A.car||S.wk,dir);return true}
  if(!S.st2){A.pass=null;A.tk=null;A.T=T;S.tg={};S.st2=1;S.f=0;B.z=0;B.vx=B.vy=B.vz=0;A.rst=null;
   const sp={x:gxl-dir*({long:R2(.2,.26),box:R2(.09,.15),bc:R2(.06,.095),head:R2(.07,.11),solo:R2(.1,.14)}[ty]||.12),y:ty=='long'?R2(.36,.64):R2(.4,.6)};S.sp=sp;
@@ -810,18 +810,18 @@ function mkPl3(c1,c2,sk,hr,no,gk,tier,hs){const T=THREE,Q=tier==2?2:1,hq=tier==2
  const BOOTS=['#111','#f4f4f4','#ff3b30','#ffcc00','#00c47a','#ff2d95','#1e88ff','#ff7a00'],col=c=>{const k=new T.Color(c);if(lin)k.convertSRGBToLinear();return k},btc=col(BOOTS[((hs||0)>>2)%BOOTS.length]),shc=col(gk||c1),pac=col(gk?'#222':(c2||'#fff')),soc=col(gk?'#222':c2),skc=col(sk),hrc=col(hr),blk=col('#111'),wh=col('#f2f2f2'),glc=col('#e6e6e6');
  const M4=(x,y,z,rx,ry,rz,sx,sy,sz)=>new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx||0,ry||0,rz||0)),new T.Vector3(sx||1,sy||1,sz||1));
  const P=(geo,c,b,m)=>{const q=geo.index?geo.toNonIndexed():geo;if(m)q.applyMatrix4(m);parts.push([q,c,b])};
- const prof=[[.001,.95],[.185,.95],[.196,1.05],[.214,1.2],[.238,1.35],[.25,1.43],[.226,1.5],[.13,1.548],[.001,1.556]].map(([r,y])=>new T.Vector2(r,y));
+ const prof=[[.001,.93],[.212,.93],[.21,.97],[.2,1.05],[.214,1.2],[.238,1.35],[.25,1.43],[.226,1.5],[.13,1.548],[.001,1.556]].map(([r,y])=>new T.Vector2(r,y));
  P(new T.LatheGeometry(prof,12*Q),shc,1,M4(0,0,0,0,0,0,1,1,.62));
  [-1,1].forEach(sd=>P(new T.SphereGeometry(.088,8*Q,6*Q),shc,1,M4(sd*.25,1.455,0,0,0,0,1,.85,.85)));
  if(hq)P(new T.TorusGeometry(.07,.017,6,16),pac,1,M4(0,1.54,0,Math.PI/2,0,0,1,1,.8));
- P(new T.CylinderGeometry(.2,.214,.26,10*Q),pac,0,M4(0,.86,0,0,0,0,1,1,.7));
+ P(new T.CylinderGeometry(.19,.214,.24,10*Q),pac,0,M4(0,.85,0,0,0,0,1,1,.7));
  P(new T.CylinderGeometry(.058,.064,.12,8*Q),skc,2,M4(0,1.585,0));P(new T.SphereGeometry(.117,12*Q,10*Q),skc,2,M4(0,1.69,0,0,0,0,.95,1.1,1.02));
  const hv=(hs||0)%4;if(hv!=3)P(new T.SphereGeometry(.123,12*Q,8*Q,0,Math.PI*2,0,hv==1?Math.PI/1.6:Math.PI/2.1),hrc,2,M4(0,1.708,-.012,0,0,0,.95,1.05,1.02));if(hv==2)P(new T.SphereGeometry(.07,8,6),hrc,2,M4(0,1.7,-.11));
  if(hq){const eyc=col('#1a1410');[-1,1].forEach(sd=>{P(new T.SphereGeometry(.027,6,5),skc,2,M4(sd*.112,1.685,0,0,0,0,.6,1,1));P(new T.SphereGeometry(.014,6,5),eyc,2,M4(sd*.04,1.71,.103));P(new T.BoxGeometry(.04,.009,.012),hrc,2,M4(sd*.041,1.735,.104,0,0,sd*-.12))});P(new T.BoxGeometry(.045,.008,.01),col('#8a4a42'),2,M4(0,1.63,.106));P(new T.ConeGeometry(.02,.05,6),skc,2,M4(0,1.675,.112,Math.PI/2,0,0))}
  [-1,1].forEach((sd,j)=>{const L=3+j*3,x=sd*.1;if(hq)P(new T.LatheGeometry([[.001,.44],[.075,.45],[.083,.55],[.095,.7],[.094,.8],[.088,.86],[.001,.87]].map(([r,y])=>new T.Vector2(r,y)),10),skc,L,M4(x,0,0));else P(new T.CylinderGeometry(.088,.07,.42,9*Q),skc,L,M4(x,.65,0));P(new T.CylinderGeometry(.099,.094,.17,9*Q),pac,L,M4(x,.79,0));
   P(new T.SphereGeometry(.066,8*Q,6*Q),skc,L+1,M4(x,.43,0));if(hq){P(new T.LatheGeometry([[.001,.05],[.048,.06],[.052,.14],[.07,.3],[.072,.36],[.066,.43],[.001,.44]].map(([r,y])=>new T.Vector2(r,y)),10),soc,L+1,M4(x,0,0));P(new T.CylinderGeometry(.075,.074,.045,10),shc,L+1,M4(x,.4,0))}else P(new T.CylinderGeometry(.066,.05,.38,8*Q),soc,L+1,M4(x,.24,0));
   P(new T.BoxGeometry(.1,.065,.25,1,1,1),btc,L+2,M4(x,.035,.05));if(hq){P(new T.BoxGeometry(.104,.018,.262),wh,L+2,M4(x,.004,.05));P(new T.SphereGeometry(.05,8,6),btc,L+2,M4(x,.035,.165,0,0,0,1,.65,.7))}
-  const Ar=9+j*2,ax=sd*.28;P(new T.CylinderGeometry(.07,.064,.15,8*Q),shc,Ar,M4(ax,1.395,0));if(hq&&!gk)P(new T.CylinderGeometry(.066,.066,.025,10),pac,Ar,M4(ax,1.322,0));P(new T.CylinderGeometry(.06,.054,.13,8*Q),gk?shc:skc,Ar,M4(ax,1.27,0));
+  const Ar=9+j*2,ax=sd*.28;P(new T.CylinderGeometry(.07,.064,.15,8*Q),shc,Ar,M4(ax,1.395,0));if(hq&&!gk)P(new T.CylinderGeometry(.074,.072,.028,10),pac,Ar,M4(ax,1.322,0));P(new T.CylinderGeometry(.06,.054,.13,8*Q),gk?shc:skc,Ar,M4(ax,1.27,0));
   P(new T.CylinderGeometry(.053,.043,.25,8*Q),gk?shc:skc,Ar+1,M4(ax,1.085,0));if(gk)P(new T.BoxGeometry(.11,.14,.06),glc,Ar+1,M4(ax,.9,0));else P(new T.SphereGeometry(.048,8*Q,6*Q),skc,Ar+1,M4(ax,.935,0,0,0,0,1,1.2,.8))});
  let nv=0;parts.forEach(p=>nv+=p[0].attributes.position.count);const pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),cl=new Float32Array(nv*3),si=new Uint16Array(nv*4),sw=new Float32Array(nv*4);let o=0;
  parts.forEach(([q,c,b])=>{const pa=q.attributes.position,na=q.attributes.normal;for(let v=0;v<pa.count;v++,o++){pos[o*3]=pa.getX(v);pos[o*3+1]=pa.getY(v);pos[o*3+2]=pa.getZ(v);nor[o*3]=na.getX(v);nor[o*3+1]=na.getY(v);nor[o*3+2]=na.getZ(v);const yy=pa.getY(v),ao=.72+.28*Math.min(1,Math.max(0,yy/1.5))-(Math.abs(pa.getX(v))<.17&&yy>1.25&&yy<1.45&&na.getY(v)<-.3?.15:0);cl[o*3]=c.r*ao;cl[o*3+1]=c.g*ao;cl[o*3+2]=c.b*ao;si[o*4]=b;sw[o*4]=1}q.dispose()});
