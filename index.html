@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='23.12.2026, 23:19 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='23.12.2026, 23:22 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -506,7 +506,7 @@ function anRst(A){const R0=A.rst,B=A.ball,p=A.pos[R0.k];if(!p||lvRed(R0.k)){R0.k
  B.x=p.x;B.y=p.y;B.z=R0.t=='ein'?2.05:0;if(A.fr-R0.h<45)return;const tm=R0.tm,dir=tm=='u'?1:-1;
  if(R0.t=='ein'){const ms=anKeys().filter(q=>q[0]==tm&&q!=R0.k&&q!=anGK(tm)&&A.pos[q]).sort((a,b)=>mD(A.pos[a],B)-mD(A.pos[b],B)),to=ms[Math.random()<.65?0:1]||ms[0];if(!to){A.rst=null;return}const tp=A.pos[to];bKick(A,R0.k,tp.x,tp.y,'throw',to,R2(-.04,.04))}
  else if(R0.t=='eck'){const tg={x:tm=='u'?R2(.88,.93):R2(.07,.12),y:R2(.38,.62)},ms=anKeys().filter(q=>q[0]==tm&&q!=R0.k&&q!=anGK(tm)&&A.pos[q]).sort((a,b)=>mD(A.pos[a],tg)-mD(A.pos[b],tg));bKick(A,R0.k,tg.x,tg.y,'lob',ms[0]||R0.k,R2(-.04,.04))}
- else{const tx=cl(B.x+dir*R2(.35,.55),.1,.9),ty=R2(.2,.8);bKick(A,R0.k,tx,ty,'punt',anNear(tm,{x:tx,y:ty}),R2(-.1,.1))}}
+ else{if(Math.random()<.5){const og3=tm=='u'?'o':'u',cand=anKeys().filter(q=>q[0]==tm&&q!=R0.k&&A.pos[q]&&mD(A.pos[q],B)>8&&mD(A.pos[q],B)<26&&anKeys().filter(o=>o[0]==og3&&A.pos[o]&&mD(A.pos[o],A.pos[q])<9).length==0).sort((a,b)=>mD(A.pos[a],B)-mD(A.pos[b],B));if(cand.length){const to=cand[0],tp=A.pos[to];bKick(A,R0.k,tp.x,tp.y,'ground',to,R2(-.01,.01));return}}const tx=cl(B.x+dir*R2(.35,.55),.1,.9),ty=R2(.2,.8);bKick(A,R0.k,tx,ty,'punt',anNear(tm,{x:tx,y:ty}),R2(-.1,.1))}}
 function anPass(A,k,c,dir,share,og){const ks=anKeys(),gk=anGK(A.T),B=A.ball,mates=ks.filter(q=>q[0]==A.T&&q!=k&&A.pos[q]),opp=ks.filter(q=>q[0]==og&&A.pos[q]);if(!mates.length)return;
  const fin=dir>0?c.x>.75:c.x<.25,own=dir>0?c.x<.3:c.x>.7,dp=A.pos[A.prs],pressed=!!dp&&mD(dp,c)<2.6;
  if(k==gk&&A.gkh&&Math.random()<.55){const tx=cl(c.x+dir*R2(.38,.55),.1,.9),ty=R2(.2,.8);bKick(A,k,tx,ty,'punt',anNear(A.T,{x:tx,y:ty}),R2(-.08,.08));return}
