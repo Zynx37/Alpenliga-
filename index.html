@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='23.12.2026, 22:20 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='23.12.2026, 22:23 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -680,7 +680,9 @@ function anStep(){const L=LV,A=L.an,B=A.ball,ks=anKeys(),S=A.seq;if(!A.ko0&&!S){
  const def=A.T=='u'?'o':'u',np=(!S||S.t=='open')?ks.filter(k=>k[0]==def&&k!=anGK(def)).sort((a,b)=>{const p=A.pos[a]||B,q=A.pos[b]||B;return Math.hypot(p.x-B.x,p.y-B.y)-Math.hypot(q.x-B.x,q.y-B.y)}).slice(0,S&&S.t=='open'?2:def=='u'&&(G.pr||0)>0?2:1):[];
  ks.forEach(k=>{const p=A.pos[k]||(A.pos[k]=anBase(k));if(!S&&L.run){anMove(A,k,p);return}let t;
   if(S&&S.tg&&S.tg[k])t=S.tg[k];else if(k==A.car&&!A.pass&&A.drib)t=A.drib;else if(A.pass&&k==A.pass.to)t={x:A.pass.tx,y:A.pass.ty};else if(np.includes(k)){const gx=def=='u'?0:1,dxg=(gx-B.x)*PMX,dyg=(.5-B.y)*PMY,dl=Math.hypot(dxg,dyg)||1,ci=np.indexOf(k),r0=ci==0?(S&&S.t=='open'?2.8:1.8):6;t={x:B.x+dxg/dl*r0/PMX,y:B.y+dyg/dl*r0/PMY+(ci?(B.y<.5?4:-4)/PMY:0)}}else if(!S&&A.runs&&A.runs[k]&&A.runs[k].u>A.fr)t=A.runs[k];else if(S&&S.t=='open'&&k!=anGK(k[0])&&!A.cel){try{t=anFT(A,k,p)[0]}catch(e){t=anBase(k)}}else t=anBase(k);
-  const sp=L.run?(S&&S.cel&&A.cel?(k==A.cel.k?.0042:k[0]==A.cel.t?.0036:.0012):S&&S.ru&&k==S.k&&S.ph==1?.0016:A.dv&&k==A.dv.k?.011:S&&S.t!='open'&&S.ph==1?.0042:k==A.car?.0027:.0032)*asf()*(S&&S.t=='open'&&!(S.tg&&S.tg[k])&&!np.includes(k)&&k!=A.car?.62:1):0,dx=t.x-p.x,dy=t.y-p.y,dd=Math.hypot(dx,dy),mx=dx*PMX,my=dy*PMY,md=Math.hypot(mx,my),tsq=anTS()/60,wm=md<.1?0:Math.min(sp*PMX*.92,tsq*Math.sqrt(14*md)),ac=A.dv&&k==A.dv.k?.35:.14,cvx=(p.vx||0)*PMX,cvy=(p.vy||0)*PMY,nvx=cvx+((md>0?mx/md*wm:0)-cvx)*ac,nvy=cvy+((md>0?my/md*wm:0)-cvy)*ac;p.vx=nvx/PMX;p.vy=nvy/PMY;p.x+=p.vx;p.y+=p.vy});if(L.run)anSep(A)}
+  const sp=L.run?(S&&S.cel&&A.cel?(k==A.cel.k?.0042:k[0]==A.cel.t?.0036:.0012):S&&S.ru&&k==S.k&&S.ph==1?.0016:A.dv&&k==A.dv.k?.011:S&&S.t!='open'&&S.ph==1?.0042:k==A.car?.0027:.0032)*asf()*(S&&S.t=='open'&&!(S.tg&&S.tg[k])&&!np.includes(k)&&k!=A.car?.62:1):0,dx=t.x-p.x,dy=t.y-p.y,dd=Math.hypot(dx,dy),mx=dx*PMX,my=dy*PMY,md=Math.hypot(mx,my),tsq=anTS()/60,wm=md<.1?0:Math.min(sp*PMX*.92,tsq*Math.sqrt(14*md)),ac=A.dv&&k==A.dv.k?.35:.14,cvx=(p.vx||0)*PMX,cvy=(p.vy||0)*PMY,nvx=cvx+((md>0?mx/md*wm:0)-cvx)*ac,nvy=cvy+((md>0?my/md*wm:0)-cvy)*ac;p.vx=nvx/PMX;p.vy=nvy/PMY;p.x+=p.vx;p.y+=p.vy});
+ if(S&&L.run){const q=(S.s&&S.s.t<1)?S.s:(S.wi&&S.wi.t<1)?S.wi:null;if(q&&(B.z||0)<1.8){const ex=(q.tx-B.x)*PMX,ey=(q.ty-B.y)*PMY,el=Math.hypot(ex,ey)||1;for(const k of ks){if(k==A.car||(S.tg&&S.tg[k])||k[0]==A.T)continue;const p=A.pos[k];if(!p)continue;const rx=(p.x-B.x)*PMX,ry=(p.y-B.y)*PMY,u=(rx*ex+ry*ey)/el;if(u<-.6||u>el+.6)continue;const px=rx-ex/el*u,py=ry-ey/el*u,pd=Math.hypot(px,py),R0=u<3?.6:1.1;if(pd<R0){const sx=pd>1e-3?px/pd:-ey/el,sy=pd>1e-3?py/pd:ex/el,mv=Math.min(R0-pd,u<3?.6:.12);p.x+=sx*mv/PMX;p.y+=sy*mv/PMY}}}}
+ if(L.run)anSep(A)}
 const SKIN=['#F1C9A0','#E0AC69','#C68642','#8D5524','#FFDBB8','#A86B3C','#6B4226'],HAIR=['#2B1B10','#111','#5A3A1A','#C9A15B','#3A2A1A','#1A1A1A'];
 function hsh(n){let h=7;for(const c of String(n))h=(h*31+c.charCodeAt(0))%9973;return h}
 function lv3(g,w,h,A,B,FX,FY,uk,okt){const L=LV,S=A.s3||(A.s3={cx:0,pp:{},ph:{},bh:0,crowd:null,cw:0,pz:null});
