@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='23.12.2026, 19:18 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='23.12.2026, 19:23 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -841,7 +841,7 @@ function mkPl3(c1,c2,sk,hr,no,gk,tier,hs){const T=THREE,Q=tier==2?2:1,hq=tier==2
  let mat=R3&&R3.pm;if(!mat){mat=hq?new T.MeshStandardMaterial({vertexColors:true,roughness:.68,metalness:0,skinning:true}):new T.MeshLambertMaterial({vertexColors:true,skinning:true});mat.userData.sh=1;if(R3)R3.pm=mat}
  const mesh=new T.SkinnedMesh(geo,mat);mesh.add(bones[0]);mesh.updateMatrixWorld(true);mesh.bind(new T.Skeleton(bones));mesh.frustumCulled=false;mesh.castShadow=tier>0;g.add(mesh);
  if(no!=null&&no!==''&&tier>0){const n=+no%100,pg=new T.PlaneGeometry(.28,.28),uv=pg.attributes.uv,cx=n%10,cy=Math.floor(n/10);for(let v=0;v<uv.count;v++)uv.setXY(v,(cx+uv.getX(v))/10,1-(cy+1-uv.getY(v))/10);const nm=new T.Mesh(pg,r3NumMat(!gk&&txc(c1)!='#fff'));nm.position.set(0,1.25,-.152);nm.rotation.y=Math.PI;bones[1].add(nm)}
- g.rotation.order='YXZ';g.scale.setScalar(1.25);return{g,legs:[bones[3],bones[6]],kn:[bones[4],bones[7]],ft:[bones[5],bones[8]],arms:[bones[9],bones[11]],el:[bones[10],bones[12]],hd:bones[2],tor:bones[1],ph:0}}
+ g.rotation.order='YXZ';g.scale.setScalar(1.25*(.95+(((hs|0)>>>0)%11)*.01+(gk?.04:0)));return{g,legs:[bones[3],bones[6]],kn:[bones[4],bones[7]],ft:[bones[5],bones[8]],arms:[bones[9],bones[11]],el:[bones[10],bones[12]],hd:bones[2],tor:bones[1],ph:0}}
 function r3Free(o){o.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material){(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{if(x.userData&&x.userData.sh)return;if(x.map)x.map.dispose();x.dispose()})}})}
 function r3Hint(wrap){let e=document.getElementById('lv3hw');if(!(R3&&R3.sw)||G.lvhw){if(e)e.remove();return}if(!e){wrap.insertAdjacentHTML('beforeend',`<div id=lv3hw><b>Dein Browser zeichnet ohne Grafikkarte</b> (${esc(R3.gn||'Software')}). Deshalb ruckelt die 3D-Ansicht. Abhilfe: in Chrome/Edge unter Einstellungen → System „Grafikbeschleunigung verwenden“ einschalten und den Browser neu starten, oder den Grafiktreiber installieren. Bis dahin läuft die Grafikstufe „Leistung“. <button onclick="G.lvhw=1;save();this.parentNode.remove()">OK</button></div>`)}}
 function r3Labels(wrap,A,FX,FY,cam,w,h,uk,okt){r3Hint(wrap);wrap.classList.toggle('hq3',!!(R3&&R3.tier==2));{let fe=document.getElementById('lv3fps');if(!fe){wrap.insertAdjacentHTML('beforeend','<span id=lv3fps></span>');fe=document.getElementById('lv3fps')}if(R3&&(R3.fc||0)%20==0){const t=`${R3.fps||'–'} fps · ${['Leistung','Normal','Hoch'][R3.tier]}${R3.tgt?' · '+Math.round(1000/R3.tgt)+' Hz':''}`;if(fe.textContent!==t){fe.textContent=t;fe.title=R3.gn||''}}}const box=document.getElementById('lv3L');if(!box)return;const L=LV;if(G.lvn===1){box.style.display='none';return}box.style.display='';R3.lab=R3.lab||{};const seen=new Set(),v=new THREE.Vector3();
@@ -864,7 +864,7 @@ function lv3d(wrap,A,B,FX,FY,uk,okt){const T=THREE,L=LV;
  const BX=(FX(B.x)-.5)*105,BZ=(FY(B.y)-.5)*68,live=new Set();
  {const now=performance.now(),dt=Math.min(.1,(now-(R3.rlt||now))/1000)||.016;R3.rlt=now;const RF=R3.refs||(R3.refs={});A.__refs={};
   const gxs={};['u','o'].forEach(t=>{const g=A.pos[anGK(t)];gxs[t]=g?(FX(g.x)-.5)*105:0});const ol=sg=>{const t=gxs.u*sg>0?'u':'o',xs=anKeys().filter(k=>k[0]==t&&A.pos[k]).map(k=>(FX(A.pos[k].x)-.5)*105*sg).sort((a,b)=>b-a);return Math.max(xs[1]||0,BX*sg,0)*sg};
-  const TG={r0:[cl(BX*.82-Math.sign(BX||1)*4,-40,40),cl(BZ*.5+(BZ>0?-10:10),-26,26)],r1:[cl(ol(1),0,52.5),-35.2],r2:[cl(ol(-1),-52.5,0),35.2]};if(A.rst&&A.rst.t=='ans'){TG.r0=[-3,-12];TG.r1=[cl(ol(1),0,52.5),-35.2];TG.r2=[cl(ol(-1),-52.5,0),35.2]}
+  const TG={r0:[cl(BX*.82-Math.sign(BX||1)*4,-40,40),cl(BZ*.5+(BZ>0?-10:10),-26,26)],r1:[cl(ol(1),0,52.5),-35.2],r2:[cl(ol(-1),-52.5,0),35.2]};if(A.rst&&A.rst.t=='ans'){TG.r0=[(FX(A.rst.tm=='u'?0:1)>.5?-1:1)*3.5,-12.5];TG.r1=[cl(ol(1),0,52.5),-35.2];TG.r2=[cl(ol(-1),-52.5,0),35.2]}
   for(const rk0 in TG){const [tx,tz]=TG[rk0],rf=RF[rk0]||(RF[rk0]={x:tx,z:tz,vx:0,vz:0}),ex=tx-rf.x,ez=tz-rf.z,ed=Math.hypot(ex,ez),vm=ed>6?7:ed>2?3.5:ed>.4?1.4:0,dvx=(ed>.01?ex/ed*vm:0)-rf.vx,dvz=(ed>.01?ez/ed*vm:0)-rf.vz;rf.vx+=dvx*Math.min(1,dt*2.5);rf.vz+=dvz*Math.min(1,dt*2.5);rf.x+=rf.vx*dt;rf.z+=rf.vz*dt;if(rk0!='r0')rf.z=tz;
    else for(const k of anKeys()){const q=A.pos[k];if(!q)continue;const qx=(FX(q.x)-.5)*105,qz=(FY(q.y)-.5)*68,dd=Math.hypot(rf.x-qx,rf.z-qz);if(dd<1.2&&dd>.01){rf.x+=(rf.x-qx)/dd*(1.2-dd)*.3;rf.z+=(rf.z-qz)/dd*(1.2-dd)*.3}}
    A.__refs[rk0]={x:FX(rf.x/105+.5),y:FY(rf.z/68+.5),vx:rf.vx*anTS()/(60*105),vy:rf.vz*anTS()/(60*68)}}}
@@ -943,7 +943,7 @@ function lvSnd(L,A){{const b=document.getElementById('lv3sd');if(b&&!b.textConte
  const C=A.cel;if(C&&C.f!==SND.lc){SND.lc=C.f;SND.roar=t+5.5}
  const M=A.msg;if(M&&M.f!==SND.lm){SND.lm=M.f;if(/Pfosten|Latte/.test(M.t)){[1250,1870,2630].forEach((fq,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=fq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18/(i+1),t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.9-i*.2);o.connect(g);g.connect(SND.mg);o.start(t);o.stop(t+1)})}SND.ooh=t+1.8}
  const R0=A.rst;if(R0&&R0.t=='ans'&&R0.f!==SND.lr&&!L.wait){SND.lr=R0.f;sndWh(1,true)}
- if(L.done&&!SND.ld){SND.ld=1;sndWh(3,true)}if(!L.done)SND.ld=0;
+ if(L.done&&!SND.ld){SND.ld=1;sndWh(3,true)}if(L.htd&&SND.ht!==L){SND.ht=L;if(!L.done)sndWh(2,true)}if(!L.done)SND.ld=0;
  const S=A.seq,near=A.ball?Math.min(A.ball.x,1-A.ball.x):.5;let lv=.22+(near<.2?.08:0);if(S&&S.sh)lv=.45;else if(S)lv=.3;if(SND.ooh&&t<SND.ooh)lv=.7;if(SND.roar&&t<SND.roar)lv=.95;if(L.wait)lv=.15;
  SND.ag.gain.setTargetAtTime(lv,t,SND.roar&&t<SND.roar?.15:.6);SND.bp.frequency.setTargetAtTime(lv>.6?780:520,t,.4)}
 function lvDraw0(L,A,cv){const B=A.ball;const fl=!L.htd?0:L.min<=90?1:L.min<=105?0:1,FX=v=>fl?1-v:v,FY=v=>fl?1-v:v;
