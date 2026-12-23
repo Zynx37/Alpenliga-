@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='23.12.2026, 23:22 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='23.12.2026, 23:26 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -840,7 +840,7 @@ function mkPl3(c1,c2,sk,hr,no,gk,tier,hs){const T=THREE,Q=tier==2?1.8:1,hq=tier=
  const P=(geo,c,b,m)=>{const q=geo;if(m)q.applyMatrix4(m);parts.push([q,c,b])};
  const LA=(pts,seg,c,b,m)=>P(new T.LatheGeometry(pts.map(([r,y])=>new T.Vector2(r,y)),seg),c,b,m),hv=(hs||0)%6,bd=((hs||0)>>3)%10<3&&!gk;
  LA([[.001,.87],[.222,.87],[.226,.91],[.21,1.0],[.21,1.1],[.228,1.22],[.247,1.33],[.256,1.41],[.24,1.47],[.19,1.515],[.11,1.545],[.04,1.556],[.001,1.558]],14*Q,shc,1,M4(0,0,.012,0,0,0,1,1,.6));
- [-1,1].forEach(sd=>P(new T.SphereGeometry(.082,10*Q,8*Q),shc,1,M4(sd*.236,1.448,0,0,0,0,1,.78,.85)));
+ [-1,1].forEach(sd=>P(new T.SphereGeometry(.078,10*Q,8*Q),shc,1,M4(sd*.246,1.44,0,0,0,0,.95,.72,.88)));
  if(hq&&!gk){P(new T.CylinderGeometry(.2,.2,.055,16,1,true,-.42,.84),pac,1,M4(0,1.27,.012,0,0,0,1,1,.775));P(new T.CylinderGeometry(.021,.021,.008,10),pac,1,M4(.08,1.4,.163,Math.PI/2-.2,0,0))}
  P(new T.TorusGeometry(.066,.016,6,18),hq?pac:shc,1,M4(0,1.548,.006,Math.PI/2,0,0,1.05,1,.85));
  LA([[.001,.74],[.205,.74],[.218,.78],[.214,.85],[.2,.885],[.001,.89]],12*Q,pac,0,M4(0,0,0,0,0,0,1,1,.6));
