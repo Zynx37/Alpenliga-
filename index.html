@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='23.12.2026, 18:40 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='23.12.2026, 18:48 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -665,7 +665,7 @@ function anSeq(){const L=LV,A=L.an,B=A.ball,S=A.seq,T=S.mine?'u':'o',og=T=='u'?'
  else if(S.phz){if(A.car&&A.car==gk){A.T=og;A.hold=R(50,80)}else{A.car=null;A.keepV=1}}
  else{A.T=og;A.car=S.out=='wall'||S.out=='clear'||S.par?anNear(og,B):gk;A.hold=S.cat?R(50,80):40}
  A.dv=null;A.seq=null;A.lbl='';A.drib=null;A.pass=null}
-function anSep(A){const ks=Object.keys(A.pos),R=.72;for(let i=0;i<ks.length;i++){const a=A.pos[ks[i]];for(let j=i+1;j<ks.length;j++){const b=A.pos[ks[j]],dx=(a.x-b.x)*PMX,dy=(a.y-b.y)*PMY,d=Math.hypot(dx,dy);if(d<R){const ux=d>1e-4?dx/d:1,uy=d>1e-4?dy/d:0,push=(R-d)/2;a.x+=ux*push/PMX;a.y+=uy*push/PMY;b.x-=ux*push/PMX;b.y-=uy*push/PMY}}}}
+function anSep(A){const ks=Object.keys(A.pos),R=.72;for(const k of ks){const p=A.pos[k],ly=(p.y-.5)*PMY;if(Math.abs(ly)<4.2){if(p.x<-.002)p.x=-.002;else if(p.x>1.002)p.x=1.002;if(k!=anGK(k[0])&&Math.abs(ly)<3.9&&Math.min(p.x,1-p.x)*PMX<1.6){p.y+=(ly<0?-1:1)*.06/PMY}}}for(let i=0;i<ks.length;i++){const a=A.pos[ks[i]];for(let j=i+1;j<ks.length;j++){const b=A.pos[ks[j]],dx=(a.x-b.x)*PMX,dy=(a.y-b.y)*PMY,d=Math.hypot(dx,dy);if(d<R){const ux=d>1e-4?dx/d:1,uy=d>1e-4?dy/d:0,push=(R-d)/2;a.x+=ux*push/PMX;a.y+=uy*push/PMY;b.x-=ux*push/PMX;b.y-=uy*push/PMY}}}}
 function anStep(){const L=LV,A=L.an,B=A.ball,ks=anKeys(),S=A.seq;if(!A.ko0&&!S){A.ko0=1;anKO(A,A.T||'u',!A.koW);A.koW=0}A.fr=(A.fr||0)+(L.run?1:0);if(S){A.sqf=1;A.rst=null;A.ch=null}else if(A.sqf){A.sqf=0;if(!A.keepV){B.vx=B.vy=B.vz=0;B.z=(A.s3&&A.s3.bh)||0;B.x=cl(B.x,.01,.99);B.y=cl(B.y,.01,.99)}A.pass=null;A.gkh=A.car&&A.car==anGK(A.car[0])&&(B.z>.5||A.gkhF)?1:0;A.gkhF=0;A.keepV=0;if(A.dv&&A.dv.p>=1)A.dvl=Object.assign({},A.dv,{f:A.fr});A.dv=null;A.ch=null;A.lp=null}
  if(L.run&&(!L.done||S))S?anSeq():anFlow();
  if(!S&&L.run&&A.car&&A.pos[A.car]&&(A.T=='u'?A.pos[A.car].x:1-A.pos[A.car].x)>.42&&Math.random()<.004*asf()){const dT=A.T=='u'?1:-1,cand=ks.filter(k=>k[0]==A.T&&k!=A.car&&k!=anGK(A.T));if(cand.length){const k=pick(cand),b=anBase(k);A.runs=A.runs||{};A.runs[k]={x:cl(b.x+dT*(.07+Math.random()*.08),.05,.95),y:cl(b.y+(.5-b.y)*.3+(Math.random()-.5)*.1,.08,.92),u:A.fr+80+R(0,60)}}}
