@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='23.12.2026, 18:48 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='23.12.2026, 18:52 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -495,7 +495,7 @@ function anSupp(A,k,dir){const c=A.pos[k],T=A.T,og=T=='u'?'o':'u';A.sup={};
  anKeys().filter(q=>q[0]==T&&q!=k&&q!=anGK(T)&&A.pos[q]).sort((a,b)=>mD(A.pos[a],c)-mD(A.pos[b],c)).slice(0,2).forEach((q,i)=>{const p=A.pos[q],sd=p.y>c.y?1:-1;A.sup[q]={x:cl(c.x+dir*(i?-.04:.08)+R2(-.02,.02),.04,.96),y:cl(c.y+sd*R2(.12,.2),.06,.94)}});
  const ds=anKeys().filter(q=>q[0]==og&&q!=anGK(og)&&A.pos[q]).sort((a,b)=>mD(A.pos[a],c)-mD(A.pos[b],c));A.cov=ds[1]||null}
 function anKO(A,t,inst){const d=t=='u'?1:-1,srt=anKeys().filter(k=>k[0]==t&&k!=anGK(t)).map(k=>[k,anBase(k).x*d]).sort((a,b)=>b[1]-a[1]),B=A.ball;B.x=.5;B.y=.5;B.z=0;B.vx=B.vy=B.vz=0;A.car=null;A.pass=null;A.ch=null;A.gkh=0;A.T=t;A.lt=t;A.rst={t:'ans',tm:t,k:srt[0]&&srt[0][0],k2:srt[1]&&srt[1][0],f:A.fr||0,h:0};if(inst)anKeys().forEach(k=>{const p=A.pos[k]||(A.pos[k]={x:.5,y:.5}),q=anFT(A,k,p)[0];p.x=q.x;p.y=q.y;p.vx=p.vy=0})}
-function anOut(A){const B=A.ball,side=B.y<0||B.y>1,tm=A.lt=='u'?'o':'u',b0={x:cl(B.x,-.05,1.05),y:cl(B.y,-.04,1.04)};B.vx=B.vy=B.vz=0;B.z=0;
+function anOut(A){const B=A.ball,side=B.y<0||B.y>1,tm=A.lt=='u'?'o':'u',b0={x:cl(B.x,-.05,1.05),y:cl(B.y,-.04,1.04)};if(Math.abs(b0.y-.5)*PMY<4.5){if(b0.x>1)b0.x=Math.max(b0.x,1+2.8/PMX);else if(b0.x<0)b0.x=Math.min(b0.x,-2.8/PMX)}B.vx=B.vy=B.vz=0;B.z=0;
  if(side){B.y=B.y<0?.004:.996;B.x=cl(B.x,.02,.98);A.rst={t:'ein',tm,k:anNear(tm,B),f:A.fr,h:0}}
  else{const gs=B.x<0?'u':'o',o2=gs=='u'?'o':'u';if(A.lt==gs){B.x=gs=='u'?.004:.996;B.y=B.y<.5?.004:.996;A.rst={t:'eck',tm:o2,k:anNear(o2,B),f:A.fr,h:0}}else{B.x=gs=='u'?.05:.95;B.y=cl(B.y,.4,.6);A.rst={t:'ab',tm:gs,k:anGK(gs),f:A.fr,h:0}}}
  A.rst.bt={x0:b0.x,y0:b0.y,x1:B.x,y1:B.y,t:0,d:Math.max(1,mD(b0,B)),h:(b0.x<0||b0.x>1)&&Math.abs(b0.y-.5)*PMY<5?3.6:0};B.x=b0.x;B.y=b0.y;A.car=null;A.pass=null;A.ch=null;A.T=A.rst.tm}
@@ -525,7 +525,7 @@ function anFlow(){const L=LV,A=L.an,B=A.ball,dt=anTS()/60;if(B.vx==null){B.vx=B.
  if(!A.rst&&(B.x<-.004||B.x>1.004||B.y<-.006||B.y>1.006)){anOut(A);return}
  if(A.rst){anRst(A);return}
  if(!A.car&&A.pass&&A.pass.to&&A.pass.ok!==false&&(B.z||0)<.6){const rp=A.pos[A.pass.to];if(rp){const d=mD(rp,B),v=Math.hypot(B.vx,B.vy);if(d<4.5&&d>.25&&v>.6){const tx=(rp.x-B.x)*PMX,ty=(rp.y-B.y)*PMY,tl=Math.hypot(tx,ty)||1,nx=B.vx/v,ny=B.vy/v;if(nx*tx/tl+ny*ty/tl>.35){let mx=nx+(tx/tl-nx)*.2,my=ny+(ty/tl-ny)*.2;const ml=Math.hypot(mx,my)||1;B.vx=mx/ml*v;B.vy=my/ml*v}}}}
- if(!A.car){const c0=bCtl(A);if(c0)bTake(A,c0[0],c0[2]);else{if((B.z||0)<1.1&&Math.hypot(B.vx,B.vy)>2){for(const k of anKeys()){const p=A.pos[k];if(!p||(A.cd&&A.cd.k==k&&A.fr-A.cd.f<14)||(A.down&&A.down[k]>A.fr))continue;if(mD(p,B)<.36){const v=Math.hypot(B.vx,B.vy),a=Math.atan2(B.vy,B.vx)+Math.PI+R2(-1.3,1.3),sp=v*R2(.2,.4)+1;B.vx=Math.cos(a)*sp;B.vy=Math.sin(a)*sp;B.vz=R2(.5,2.5);A.pass=null;A.lt=k[0];A.cd={k,f:A.fr};A.ctl={k,f:A.fr,h:B.z||0};A.loose=A.fr;break}}}anChase(A);return}}
+ if(!A.car){const c0=bCtl(A);if(c0)bTake(A,c0[0],c0[2]);else{if((B.z||0)<1.75&&Math.hypot(B.vx,B.vy)>2){for(const k of anKeys()){const p=A.pos[k];if(!p||(A.cd&&A.cd.k==k&&A.fr-A.cd.f<14)||(A.down&&A.down[k]>A.fr))continue;if(mD(p,B)<.38){const v=Math.hypot(B.vx,B.vy),a=Math.atan2(B.vy,B.vx)+Math.PI+R2(-1.3,1.3),sp=v*R2(.2,.4)+1;B.vx=Math.cos(a)*sp;B.vy=Math.sin(a)*sp;B.vz=(B.z||0)>1.1?R2(-1,1):R2(.5,2.5);A.pass=null;A.lt=k[0];A.cd={k,f:A.fr};A.ctl={k,f:A.fr,h:B.z||0};A.loose=A.fr;break}}}anChase(A);return}}
  const k=A.car,c=A.pos[k];if(!k||!c||lvRed(k)){A.car=null;return}
  const dir=A.T=='u'?1:-1,share=A.T=='u'?L.pu:1-L.pu,og=A.T=='u'?'o':'u',pv=pVel(c),spd=Math.hypot(pv.x,pv.y),rt=anTS()/1.82;
  if(!A.drib||A.fr%100==0)A.drib={x:cl(c.x+dir*((dir>0?c.x:1-c.x)<.45?R2(-.01,.04):R2(.03,.09)),dir>0?.14:.17,dir>0?.83:.86),y:cl(c.y+R2(-.07,.07),.08,.92)};
