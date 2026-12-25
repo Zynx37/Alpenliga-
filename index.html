@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='25.12.2026, 02:37 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='25.12.2026, 02:48 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -266,9 +266,10 @@ function cupLeg0(c){if(!c.pairs)draw(c);c.pairs=c.pairs.filter(p=>{if(p.b==null)
  return mine}
 function playCup(){if(!dayOK())return;const c=nextUser();if(!c)return;CK=c.k;if(!c.pairs)draw(c);const kx=FO?null:G.xi.slice();if(!FO)fixXI();const m=cupLeg(c),my=m.h==G.me?m.x:m.y;const AS=FO?null:autoSubs();m.sc=FO?FO.sc:scorers(my,AS);m.gl=FO?FO.gls:genGoals(m);m.subs=FO?FO.subs:AS.subs;m.mins=AS&&AS.mins;if(FO){m.st=FO.st;m.hp=FO.hp}CMPK=c.k;matchStats(m,{sc:m.sc,...(FO?FO.ps:{as:m.gl.filter(g=>g.tm==G.me&&g.aid).map(g=>g.aid),mins:AS.mins})});CMPK=null;try{cupMine(c,m)}catch(e){}moMatch(m);m.cup=c.n+', '+c.hist.at(-1).t;m.ln=fat(FO?FO.pl:Object.keys(AS.mins).map(Number),true,AS&&AS.mins);G.last=m;G.lastRes=c.hist.at(-1).res;
  msg=m.w==null?'':m.w==G.me?(c.champ==G.me?`Titel gewonnen! ${c.n}, Prämie ${money(c.pz)}.`:`${c.n}: Du bist weiter. Prämie ${money(c.pz)}.`):`${c.n}: Du bist ausgeschieden.`;if(c.k=='rel'&&m.w!=null){const up=G.div==2;msg=m.w==G.me?(up?'Aufstieg über die Relegation!':'Klassenerhalt in der Relegation geschafft!'):(up?'Der Aufstieg in der Relegation ist verpasst.':'Abstieg nach verlorener Relegation.')}{const bm=banMsg();if(bm)msg=(msg?msg+' ':'')+bm}if(kx)G.xi=kx;save();render();scrollTo(0,0)}
+function drwTx(c){const p=(c.pairs||[]).find(p=>p.a==G.me||p.b==G.me);if(!p||p.b==null||p.a==null)return c.bye==G.me?'Freilos: Ihr seid ohne Spiel eine Runde weiter.':'';const o=p.a==G.me?p.b:p.a,two=c.sch[c.r].length==2,fin=c.r==c.rn.length-1&&!two;return`Ausgelost: Ihr spielt gegen ${nm(o)}${fin?'':two?(p.a==G.me?', zuerst zu Hause':', zuerst auswärts'):p.a==G.me?', zu Hause':', auswärts'}.`}
 function doDraw(){const c=nextUser(),el=document.getElementById('drw'),pool=c.alive.filter(i=>i!=G.me);let k=0;
- if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches){draw(c);save();return render()}
- const t=setInterval(()=>{el.textContent=nm(pick(pool));if(++k>14){clearInterval(t);draw(c);save();render()}},80)}
+ if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches){draw(c);msg=drwTx(c);save();return render()}
+ const t=setInterval(()=>{el.textContent=nm(pick(pool));if(++k>14){clearInterval(t);if(c.pairs)return;draw(c);msg=drwTx(c);save();render()}},80)}
 function cupCard(c){const head=`<section class=card><h2>${c.n}, ${c.rn[c.r]}</h2>`;
  if(!c.pairs)return head+`<div class=vs><b>${nm(G.me)}</b><span>gegen</span><b id=drw>?</b></div><p>Die Auslosung steht an. Noch ${c.alive.length} Teams im Topf.</p><button class=pri onclick="doDraw()">Auslosung starten</button></section>`;
  const p=c.pairs.find(p=>p.a==G.me||p.b==G.me),two=c.sch[c.r].length==2,[h,a]=c.leg?[p.b,p.a]:[p.a,p.b],S=tStr(h==G.me?a:h),fin=c.r==c.rn.length-1&&c.sch[c.r].length==1;
@@ -1882,11 +1883,23 @@ function sdNew(){const s=G.sd,c=s.co;let t='';s.done=0;s.rep=null;s.job=null;s.f
 /* ---- Spielen: der Trainer macht das ---- */
 function sdDay(){let g=0,st='';while(!dayOK()&&g++<900){const t=dayTick();if(t)st+=' '+t}return st}
 function sdOne(){sdDay();if(preDue()){playPre();return'p'}const c=nextUser();if(c){if(!c.pairs)draw(c);playCup();return'c'}if(G.md<G.N){play();return'l'}return''}
-function sdPlay(n){if(SIM)simStop();const s=G.sd;let k=0,why='',ms=[];SDQ=1;
- try{for(let i=0;i<60&&k<n;i++){if(s.off||G.md>=G.N&&!nextUser())break;const o0=G.ok||0,t0=twin().o,ex=G.md;msg='';const r=sdOne();if(!r)break;if(r=='l')k++;if(r!='p'&&G.last)ms.push(`${nm(G.last.h)} ${G.last.x}:${G.last.y} ${nm(G.last.a)}`);if(n==1){why=msg;break}
+const sdDrw=()=>{if(preDue())return null;const c=nextUser();return c&&!c.pairs?c:null};
+function sdPlay(n){if(SIM)simStop();const s=G.sd;let k=0,why='',ms=[];SDQ=1;{const c=sdDrw();if(c&&dayOK())draw(c)}
+ try{for(let i=0;i<60&&k<n;i++){if(s.off||G.md>=G.N&&!nextUser())break;{const c=sdDrw();if(c){sdDay();why=`Auslosung: ${c.n}, ${c.rn[c.r]}.`;break}}const o0=G.ok||0,t0=twin().o,ex=G.md;msg='';const r=sdOne();if(!r)break;if(r=='l')k++;if(r!='p'&&G.last)ms.push(`${nm(G.last.h)} ${G.last.x}:${G.last.y} ${nm(G.last.a)}`);if(n==1){why=msg;break}
   if(s.ev)why='Eine Entscheidung wartet auf dich.';else if(s.off)why=s.off.t;else if((s.hl||[]).length&&r=='l')why=s.hl.join(' ');else if((G.offers||[]).some(x=>x.k>o0))why='Neues Transferangebot.';else if(twin().o!=t0)why=twin().t;if(why)break}}finally{SDQ=0}
- msg=n==1?why:(ms.length?ms.slice(-4).join(', ')+'. ':'')+why;tab='home';save();render();scrollTo(0,0)}
-function sdWatch(){if(SIM)simStop();SDQ=1;try{sdDay();const c=!preDue()&&nextUser();if(c&&!c.pairs)draw(c);sdXI()}finally{SDQ=0}msg='';save();render();startLive()}
+ msg=n==1&&!ms.length?why:n==1&&!/^Auslosung/.test(why)?why:(ms.length?ms.slice(-4).join(', ')+'. ':'')+why;tab='home';save();render();scrollTo(0,0)}
+function sdWatch(){if(SIM)simStop();const d=sdDrw();SDQ=1;try{sdDay();sdXI()}finally{SDQ=0}msg='';tab='home';HV=0;save();render();if(d){scrollTo(0,0);return}startLive()}
+/* einen Tag weiter: Scouts melden sich, sobald sie fertig sind */
+{const dt=simStep;simStep=function(){if(!sdOn())return dt();const ev=nextEv();if(!ev||G.sd.off||G.day>=ev.d){simStop();return}let st=dayTick();const sc=sdScoutChk();if(sc){sdNews(sc);st=(st?st+' ':'')+sc}const e2=nextEv(),da=!e2||G.day>=e2.d;if(st||da){msg=st||(e2?`Heute: ${e2.t}.`:'');if(da)sdXI();simStop();return}render()}}
+const sdPairs=c=>c.pairs?`<details><summary class=mu>Alle Paarungen dieser Runde</summary>${c.pairs.map(p=>`<div class="res ${p.a==G.me||p.b==G.me?'me':''}"><span>${nm(p.a)}</span><b>${c.leg?p.x1+':'+p.y1:'-:-'}</b><span>${nm(p.b)}</span></div>`).join('')}${c.bye!=null?`<p class=mu>${nm(c.bye)} hat ein Freilos.</p>`:''}</details>`:'';
+/* Tag, Auslosung oder Spiel: gleicher Ablauf wie in der Trainer-Karriere */
+function sdTag(){const s=G.sd,c=s.co,ev=nextEv();if(ev&&G.day==null)G.day=ev.d;const wt=ev&&G.day<ev.d,cu=preDue()?null:nextUser(),au=`<p class=mu>${c.it?'Interimstrainer':'Trainer'} ${c.n} stellt auf: ${c.f}, ${G.ment>0?'offensiv':G.ment<0?'defensiv':'ausgewogen'}.</p>`,opp=ev&&ev.o!=null?oppBtn(ev.o):'';
+ if(wt){const zl=cu&&!cu.pairs,h=simCard(ev),i=h.lastIndexOf('</section>');return h.slice(0,i)+(SIM?'':`<h3>Ohne Tage abwarten</h3><div class=seg>${zl?sdBtn('Zur Auslosung','sdPlay(1)'):sdBtn('Spiel laufen lassen','sdPlay(1)')+sdBtn('Von der Tribüne zuschauen','sdWatch()')}${sdBtn('Vorspulen','sdPlay(8)')}</div><p class=mu style="font-size:12px">Vorspulen spielt bis zu 8 Spieltage. Es hält an, sobald eine Auslosung, eine Entscheidung, ein Angebot oder ein Transferfenster ansteht.</p>`)+h.slice(i)}
+ if(cu&&!cu.pairs)return cupCard(cu);
+ const bt=`${au}<div class=seg>${sdBtn('Spiel laufen lassen','sdPlay(1)','pri')}${sdBtn('Von der Tribüne zuschauen','sdWatch()')}${sdBtn('Vorspulen','sdPlay(8)')}${opp}</div>`;
+ if(cu){const h=cupCard(cu),i=h.lastIndexOf('<div class=seg>');return h.slice(0,i)+bt+sdPairs(cu)+'</section>'}
+ if(preDue()){const h=preCard(),i=h.lastIndexOf('<div class=seg>');return h.slice(0,i)+bt+`<div class=seg>${sdBtn('Restliche Testspiele absagen','skipPre()')}</div></section>`}
+ const m=G.fx[G.md].find(m=>m.includes(G.me)),O=tStr(ev.o),S=str();return`<section class=card><h2>Spieltag ${G.md+1}</h2><div class=vs><b>${nm(m[0])}</b><span>gegen</span><b>${nm(m[1])}</b></div><p>${m[0]==G.me?'Heimspiel':'Auswärtsspiel'}. Gegner: Angriff ${Math.round(O.a)}, Abwehr ${Math.round(O.d)}. Dein Team: Angriff ${Math.round(S.a)}, Abwehr ${Math.round(S.d)}.</p>${bt}</section>`}
 {const w=(f,b,a)=>function(){if(!sdOn()||G.sd.off)return f.apply(this,arguments);const q=SDQ,x=b&&b();SDQ=1;try{f.apply(this,arguments)}finally{SDQ=q}if(a)a(x);save();render()};
  play=w(play,()=>{if(!FO)sdXI();return{md:G.md}},x=>{if(G.md>x.md)sdAfter(G.last,0)});
  playCup=w(playCup,()=>{if(!FO)sdXI();return{l:G.last,c:nextUser()}},x=>{if(G.last!==x.l){sdAfter(G.last,1);if(x.c&&x.c.k=='pk'&&G.last.w==G.me)G.sd.pkr=(G.sd.pkr||0)+1;sdEndChk()}});
@@ -1936,7 +1949,7 @@ const sdRep=()=>`<ul class=mof>${G.sd.rep.map(([g,t])=>`<li class="${g?'up':'dn'
 function sdHome(){const s=G.sd,c=s.co;let h='';if(s.off)return sdOffUI()+sdNewsUI()+saveCard();
  if(s.ev){const e=s.ev,E=SDE[e.k];h+=`<section class="card sdev"><h2>${E.t}</h2><p>${E.x(e)}</p><div class=seg>${E.o.map(([l],i)=>sdBtn(l,`sdEvDo(${i})`,i?'':'pri')).join('')}</div></section>`}
  if(G.md>=G.N&&!nextUser())h+=`<section class=card><h2>Saison ${G.season} beendet</h2><p>Platz ${G.end.rank}, Prämie ${money(G.end.prize)}.${qtxt(G.end.rank)}${G.t2?fateTxt():''}</p>${s.rep?`<h3>Bilanz beim Vorstand</h3>${sdRep()}`:''}${s.job!=null&&s.job!=G.me?`<h3>Angebot für dich</h3><p>${nm(s.job)} möchte dich als neuen Sportdirektor.</p><div class=seg>${sdBtn('Wechseln','sdSwitch('+s.job+')')}${sdBtn('Ablehnen','G.sd.job=null;save();render()')}</div>`:''}<button class=pri onclick="nextSeason()">Neue Saison starten</button></section>`;
- else{const ev=nextEv(),oi=ev&&ev.o;h+=`<section class=card><h2>${G.day!=null?fD(G.day,{weekday:'long',day:'numeric',month:'long'}):'Nächster Termin'}</h2><p>Als Nächstes: <b>${ev?ev.t:''}</b>${ev&&G.day<ev.d?`, ${fD(ev.d,{day:'numeric',month:'long'})}`:''}.</p><p class=mu>${c.it?'Interimstrainer':'Trainer'} ${c.n} stellt auf: ${c.f}, ${G.ment>0?'offensiv':G.ment<0?'defensiv':'ausgewogen'}.</p><div class=seg>${sdBtn('Spiel laufen lassen','sdPlay(1)','pri')}${sdBtn('Von der Tribüne zuschauen','sdWatch()')}${sdBtn('Vorspulen','sdPlay(8)')}${oi!=null?oppBtn(oi):''}</div><p class=mu style="font-size:12px">Vorspulen hält an, sobald eine Entscheidung, ein Angebot oder ein Transferfenster ansteht.${preDue()?' Zuerst stehen Testspiele an.':''}</p></section>`}
+ else h+=sdTag();
  if(s.tut&&G.season==1&&G.md<4){const st=[[!!s.sp,'Hauptsponsor aussuchen',"go('vn')"],[!!(s.so||s.sor),'Scouts losschicken',"go('mkt')"],[SQ().some(p=>p.since==G.season&&p.hm),'Spieler für die Wünsche des Trainers holen',"SDT=0;go('co')"],[(G.yt||[]).some(p=>p.tm),'Ein Talent in die Jugend holen',"go('vn')"]];h+=`<section class=card><h2>Deine ersten Schritte</h2>${st.map(([d,t,f])=>`<div class=res><span>${d?'✓':'○'} ${t}</span>${d?'<span></span>':sdBtn('Öffnen',f)}</div>`).join('')}<div class=seg style="margin-top:10px">${sdBtn('Ausblenden','G.sd.tut=0;save();render()')}</div></section>`}
  h+=`<section class=card><h2>Lage</h2>${sdTiles()}${!s.sp&&s.spo.length?`<p class=tw>Noch kein Hauptsponsor. ${sdBtn('Sponsor wählen',"go('vn')")}</p>`:''}${c.it?`<p class=tw>Ihr habt nur einen Interimstrainer. ${sdBtn('Trainer suchen',"SDT=1;go('co')")}</p>`:''}${s.ult?`<p class=mu>Ultimatum für ${c.n}: noch ${s.ult.by-G.md} ${s.ult.by-G.md==1?'Spiel':'Spiele'}, bisher ${s.ult.p} von ${s.ult.n} Punkten.</p>`:''}</section>`;
  return h+sdNewsUI()+sdLast()+offC().replace('<h2>Verein</h2>','<h2>Transfers und Verträge</h2>')+saveCard()+`<button onclick="setup=true;render()">Neues Spiel</button>`}
