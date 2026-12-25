@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='25.12.2026, 01:21 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='25.12.2026, 01:24 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -879,7 +879,7 @@ function seasonContracts(){const out=[],ext=[];
  G.wb=rw(G.wb*(1.03+(rk>=0&&rk<4?.05:0)));
  return`Neue Saison. ${nw} neue Talente sind in deiner Jugend.${out.length?' Vertrag ausgelaufen, verlassen den Verein: '+out.join(', ')+'.':''}${ext.length?' Für ein weiteres Jahr gehalten, weil der Kader sonst zu klein wäre: '+ext.join(', ')+'.':''}${rel?' '+rel+' Jugendspieler über 19 wurden freigegeben.':''}`}
 let CLN=3;
-function cUI(p,o,yo,mine){if(o&&o.os)return`<h3>Transfer</h3><p class=mu>Deine Scouts kennen ihn, er steht aber nicht auf dem Transfermarkt.</p>`;const free=G.wb-wages()-pw(),tw=twin(),ch=(ls,n)=>`<div class=seg>${ls.map(k=>`<button class="${k==n?'on':''}" onclick="CLN=${k};render()">${k} ${k==1?'Jahr':'Jahre'}</button>`).join('')}</div>`;
+function cUI(p,o,yo,mine){if(p.ce==null&&!yo&&(mine||o&&o.i>=0))cInit(p);if(o&&o.os)return`<h3>Transfer</h3><p class=mu>Deine Scouts kennen ihn, er steht aber nicht auf dem Transfermarkt.</p>`;const free=G.wb-wages()-pw(),tw=twin(),ch=(ls,n)=>`<div class=seg>${ls.map(k=>`<button class="${k==n?'on':''}" onclick="CLN=${k};render()">${k} ${k==1?'Jahr':'Jahre'}</button>`).join('')}</div>`;
  if(yo)return`<h3>Jugendspieler</h3><p class=mu>Mit der Beförderung bekommt er einen Profivertrag bis ${cyr(G.season+2)} für ${money(ywage(p))} pro Jahr. Frei im Gehaltsbudget: ${money(Math.max(0,free))}.</p><div class=seg><button class=pri onclick="promoteY(${p.id})">In den Profikader</button><button onclick="releaseY(${p.id})">Freigeben</button></div>`;
  const ls=[1,2,3,4,5].filter(n=>n<=maxL(p));
  if(mine){const op=ls.filter(n=>G.season+n-1>p.ce),dm=extDem(p),n=op.includes(CLN)?CLN:op[0];
