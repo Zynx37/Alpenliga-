@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='28.12.2026, 17:58 Uhr';window.T3SRC='three.min.js'</script>
+<script>window.APPV='28.12.2026, 17:59 Uhr';window.T3SRC='three.min.js'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1B6B45">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2915,7 +2915,7 @@ const TZLS=[['r','Stärke'],['f','Kondition'],['n','Note'],['m','Stimmung']];
 const tzV=(p,pos)=>{if(TZL!='n')return ztVal(p,pos);const a=avgR(p);return a==null?['–','']:[a.toFixed(1).replace('.',','),a>=7?0:a>=6.2?1:2]};
 const tzX=p=>p.inj?'verletzt':banOf(p)?'gesperrt':'',tzCa=p=>{const c=G.cap==p.id?'C':G.vcap==p.id?'V':'';return(c?`<small class="tzc ${c}" title="${c=='C'?'Kapitän':'Vizekapitän'}">${c}</small>`:'')+(ycWarn(p)?'<small class=tzy title="Bei der nächsten Gelben Karte gesperrt"></small>':'')};
 /* Trikot mit Rueckennummer, der Torwart traegt eine andere Farbe */
-function tzJ(p,tw){const K=kit(nm(G.me)),h=c=>ztHsl(c)[0],o=K.some(c=>{const[x,y,l]=ztHsl(c);return y>.4&&l>.25&&l<.75&&(x<50||x>340)}),[a,b]=tw?(o?['#3DBE8B','#1E7D58']:['#F08A24','#B45E0C']):K;return`<svg class=tzk viewBox="0 0 64 60" aria-hidden="true"><path d="M22 4 6 12 1 27l11 4 2-5v31h36V26l2 5 11-4-5-15L42 4c-2 5-6 7-10 7S24 9 22 4Z" fill="${a}" stroke="rgba(4,10,14,.55)" stroke-width="1.5"/><path d="M6 12 1 27l11 4 2-5V8Zm52 0 5 15-11 4-2-5V8Z" fill="${b}"/><path d="M22 4c2 5 6 7 10 7s8-2 10-7" fill="none" stroke="${b}" stroke-width="3"/><text x="32" y="42" text-anchor="middle" fill="${txc(a)}">${p.no||''}</text></svg>`}
+function tzJ(p,tw){const K=kit(nm(G.me)),h=c=>ztHsl(c)[0],o=K.some(c=>{const[x,y,l]=ztHsl(c);return y>.4&&l>.25&&l<.75&&(x<50||x>340)}),[a,b]=tw?(o?['#62BDEE','#2B7FB4']:['#F08A24','#B45E0C']):K;return`<svg class=tzk viewBox="0 0 64 60" aria-hidden="true"><path d="M22 4 6 12 1 27l11 4 2-5v31h36V26l2 5 11-4-5-15L42 4c-2 5-6 7-10 7S24 9 22 4Z" fill="${a}" stroke="rgba(4,10,14,.55)" stroke-width="1.5"/><path d="M6 12 1 27l11 4 2-5V8Zm52 0 5 15-11 4-2-5V8Z" fill="${b}"/><path d="M22 4c2 5 6 7 10 7s8-2 10-7" fill="none" stroke="${b}" stroke-width="3"/><text x="32" y="42" text-anchor="middle" fill="${txc(a)}">${p.no||''}</text></svg>`}
 /* Spieler auf dem Platz */
 function tzMan(p,sid,st){const pos=SC(sid),v=tzV(p,pos),x=tzX(p),fr=famOf(p,pos)>=12,on=edit?G.sl[es]==sid:sel==p.id,f=TZL=='n'?frmDots(p):'';return`<button class="tzm${on?' sel':''}${fr?' fr':''}${x?' aus':''}" ${st} onclick="${edit?`tapSlot('${sid}')`:`tap(${p.id})`}" aria-pressed="${on}" aria-label="${p.n}, ${slR(sid).n}, ${v[0]}${x?', '+x:fr?', fremde Position':''}"><span class=tzj>${tzJ(p,pos=='TW')}<b class="l${v[1]}">${v[0]}</b></span><em><i>${slR(sid).s}</i>${sn(p.n)}${tzCa(p)}<s style="width:${p.inj?0:Math.round(p.f)}%;background:${ztFc(p.f)}"></s></em>${x?`<u>${x}</u>`:f}</button>`}
 /* Spieler auf der Bank: ist jemand auf dem Platz ausgewaehlt, zeigt die Zahl die Staerke auf dessen Position */
