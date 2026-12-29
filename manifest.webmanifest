@@ -7,8 +7,34 @@
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#E8EDEF",
- "theme_color": "#1B6B45",
+ "background_color": "#12181D",
+ "theme_color": "#12181D",
+ "categories": [
+  "games",
+  "sports"
+ ],
+ "launch_handler": {
+  "client_mode": [
+   "focus-existing",
+   "auto"
+  ]
+ },
+ "screenshots": [
+  {
+   "src": "bild-pc.jpg",
+   "sizes": "1280x720",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Live-Spiel in der 2D-Ansicht"
+  },
+  {
+   "src": "bild-handy.jpg",
+   "sizes": "390x844",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Highlights auf dem Handy"
+  }
+ ],
  "icons": [
   {
    "src": "icon-192.png",
