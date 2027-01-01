@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='01.01.2027, 17:12 Uhr';window.T3SRC='three.min.js';addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.BIP=e;window.apNeu&&apNeu()});addEventListener('appinstalled',()=>{window.BIP=null;try{localStorage.setItem('almapp','1')}catch(e){}})</script>
+<script>window.APPV='01.01.2027, 17:32 Uhr';window.T3SRC='three.min.js';addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.BIP=e;window.apNeu&&apNeu()});addEventListener('appinstalled',()=>{window.BIP=null;try{localStorage.setItem('almapp','1')}catch(e){}})</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#12181D">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5945,7 +5945,7 @@ const IDX={p:null,open(){return this.p||(this.p=new Promise((r,j)=>{try{const q=
 const spX=()=>{try{return JSON.parse(localStorage.getItem('alm3x')||'{}')}catch(e){return{}}},spM=(k,v)=>{const x=spX();if(v)x[k]=1;else delete x[k];try{localStorage.setItem('alm3x',JSON.stringify(x))}catch(e){}};
 let SPQ={},SPB=0,SPE=0;
 async function spRun(){if(SPB)return;SPB=1;try{for(let k;(k=Object.keys(SPQ)[0]);){const v=SPQ[k];delete SPQ[k];await IDX.set(k,v);if(!spX()[k]){try{localStorage.removeItem(k)}catch(e){}spM(k,1)}SPE=0}}catch(e){if(!SPE){SPE=1;msg='Achtung: Der Speicher deines Geräts ist voll. Lösche einen Speicherplatz, sonst geht der Fortschritt verloren.';rr()}}finally{SPB=0}}
-save=function(){if(SDQ||!G)return;const k=slSt(slMo()),j=JSON.stringify(G),x=spX()[k];let ok=0;if(!x)try{localStorage.setItem(k,j);ok=1}catch(e){}if(!ok){SPQ[k]=j;spRun()}
+save=function(){if(SDQ||!G)return;const k=slSt(slMo()),j=LV&&LVZ||JSON.stringify(G),x=spX()[k];let ok=0;if(!x)try{localStorage.setItem(k,j);ok=1}catch(e){}if(!ok){SPQ[k]=j;spRun()}
  try{localStorage.setItem('alm3m',slMo());const i=JSON.parse(localStorage.getItem('alm3i')||'{}');i[slMo()]={c:jOff()?'ohne Verein':nm(G.me),l:LGN(),s:G.season,d:G.md,...(G.pc?{n:G.pc.vn+' '+G.pc.nn}:{})};localStorage.setItem('alm3i',JSON.stringify(i))}catch(e){}};
 const spGet=async k=>SPQ[k]||(spX()[k]?await IDX.get(k):localStorage.getItem(k));
 sdSwap=async function(k){try{const t=await spGet(slSt(k));if(!t)throw 0;if(G)save();useSafe(JSON.parse(t));msg=''}catch(e){msg='Dieser Spielstand ließ sich nicht laden.'}render();scrollTo(0,0)};
@@ -10534,6 +10534,19 @@ function vzUI(){const s=G.tj,g=s&&s.vg;if(!g||!vzOn())return'';const a=s.abm,t=M
  return h.slice(0,i).replace('Abmahnung unter 22','Ultimatum unter 24')+`${vzLi()}${G.md>3?`<p class=mu>Wäre die Saison jetzt vorbei, hättest du etwa ${q} Prozent der Ziele erfüllt.</p>`:''}<div class=seg><button class=pri onclick="vzSp()">${s.vg&&!s.vg.zu&&s.vg.o.length?'Gespräch fortsetzen':'Gespräch mit dem Vorstand suchen'}</button></div><h3>So entscheidet der Vorstand</h3><ul class=vtx>${p('k','Ligaziel erreicht','Du bleibst, egal wie der Rest gelaufen ist.')}${p(G.md>5&&q<50&&!sc?'g':'k','Ziele zum Teil verfehlt','Dann zählen Ziele und Vertrauen zusammen. Ist es knapp, gibt es ein Gespräch, in dem du dich erklären kannst.')}${p(G.md>5&&q<=14&&!sc?'r':'k','Fast alles verfehlt','Der Vorstand trennt sich am Saisonende von dir.')}${p(s.abm?'r':s.vst?'g':'k','Schlechte Phase','Erst kommt eine Warnung. Wird es nicht besser, bekommst du ein Ultimatum, meist drei Ligaspiele. Wer es verpasst, wird entlassen.')}${p(t<=15&&!sc?'r':'k','Vertrauen auf 5 oder weniger','Dann ist sofort Schluss, auch mitten in der Saison.')}${p('k','Abstieg',ldN()&&(G.div||1)==ldN()?`Aus der ${LGN(G.div)} in die ${untN()}: Dann endet deine Zeit hier immer.`:`Nach einem Abstieg brauchst du mindestens ${sdAbG()} Vertrauen.`)}${p(sdVtR()<1&&t<45?'r':sdVtR()<1?'g':'k','Vertrag läuft aus','Ab 45 Vertrauen bekommst du am Saisonende einen neuen angeboten.')}</ul>`+h.slice(j)}}
 /* alte Spielstaende: in der ersten Saisonhaelfte kommen die neuen Ziele dazu */
 {const f=useState;useState=function(){const r=f.apply(this,arguments);try{if(vzOn()&&G.tj.ziel.v!=2){if(G.md<G.N*.5)vzNeu(1);else G.tj.ziel.n.forEach((n,i)=>n.g=i?1:2);G.tj.ziel.v=2}}catch(e){console.error(e)}return r}}
+
+/* ===== Neu laden mitten im Spiel =====
+   Solange ein Live-Spiel laeuft, schreibt save() den Stand vom Anpfiff. Wird die Seite geschlossen oder aktualisiert, steht das Spiel
+   wieder unmittelbar vor dem Anpfiff: gleiche Startelf, gleiche Taktik, gleiche Fitness. LVZ: dieser Stand als Text */
+let LVZ='';
+{const f=startLive;startLive=function(){const n=LV,r=f.apply(this,arguments);if(LV&&LV!==n){LVZ='';if(!JUS&&!LV.ju&&!LV.nt)try{const S=JSON.parse(JSON.stringify({...G,...LV.orig})),t=S.teams&&S.teams[S.me];if(t&&LV.f0)t.sq.forEach(p=>{if(LV.f0[p.id]!=null)p.f=LV.f0[p.id]});S.lvb=1;LVZ=JSON.stringify(S);save()}catch(e){console.error(e);LVZ=''}}return r}}
+{const f=finishLive;finishLive=function(){LVZ='';return f.apply(this,arguments)}}
+/* einmalig fuer alte Spielstaende: das Spiel wurde frueher mit der Fitness und den Wechseln von mittendrin gespeichert */
+function lvRep(){if(!G||!G.teams||jOff()||pcOn())return;if(G.lvb){delete G.lvb;G.lvr=1;msg='Das Spiel wurde unterbrochen und beginnt noch einmal. Startelf, Taktik und Fitness sind wie vor dem Anpfiff.';return}
+ if(G.lvr||!dayOK())return;G.lvr=1;const q=SQ().filter(p=>!p.inj&&p.f<76);if(q.length<6)return;SQ().forEach(p=>{if(!p.inj)p.f=Math.max(p.f,96)});
+ let m=null;for(let k=(G.res||[]).length-1;k>=0&&!m;k--)m=(G.res[k]||[]).find(x=>(x.h==G.me||x.a==G.me)&&x.lu);const L=m&&m.lu,da=id=>{const p=P(id);return p&&SQ().includes(p)&&!una(p)};if(!sdOn()&&L&&L.length==11&&L.every(z=>da(z[1]))){G.sl=L.map(z=>z[0]);G.xi=L.map(z=>z[1])}
+ msg='Dein letztes Spiel wurde beim Aktualisieren unterbrochen. Die Mannschaft ist wieder fit und die Startelf aus dem letzten Ligaspiel steht.'}
+{const f=useState;useState=function(){const r=f.apply(this,arguments);try{lvRep()}catch(e){console.error(e)}return r}}
 
 
 
