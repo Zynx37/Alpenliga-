@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><title>Alpenliga Manager</title>
 <meta name="claude:search" content="Fußball-Manager im Stil von Football Manager mit Bundesliga, Premier League oder La Liga, echten Vereinen, Spielern und Trainern. Man stellt Taktik und Aufstellung ein, verfolgt Spiele live in 2D, verhandelt Transfers und simuliert die Saison Tag für Tag. Dazu kommen Managerprofil, Teamdynamik, Pokale und Europapokal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>window.APPV='02.01.2027, 01:44 Uhr';window.T3SRC='three.min.js';addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.BIP=e;window.apNeu&&apNeu()});addEventListener('appinstalled',()=>{window.BIP=null;try{localStorage.setItem('almapp','1')}catch(e){}})</script>
+<script>window.APPV='02.01.2027, 01:45 Uhr';window.T3SRC='three.min.js';addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.BIP=e;window.apNeu&&apNeu()});addEventListener('appinstalled',()=>{window.BIP=null;try{localStorage.setItem('almapp','1')}catch(e){}})</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#12181D">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6907,7 +6907,7 @@ const lkAn=()=>!!(LV&&LV.panel&&!LV.done&&document.getElementById('lvtk')),lkNo=
 /* ist die Taktikseite im Spiel offen, zeichnen alle Taktik-Bedienungen diese Seite neu */
 {const r=render;render=function(){if(!SDQ&&lkAn()){liveUI();return}return r.apply(this,arguments)}}
 /* Spieler auf dem Platz: oben die Note, darunter Staerke auf der Position und Kondition */
-function lkMan(p,sid,st){const L=LV,pos=SC(sid),rd=L.reds.includes(p.id),v=L.rt[p.id]??6.5,s0=P(L.sel),bk=s0&&!G.xi.includes(s0.id)&&!rd,q=p.r-pen(p,pos),on=edit?G.sl[es]==sid:L.sel==p.id,fr=famOf(p,pos)>=12,neu=!L.orig.xi.includes(p.id),x=rd?'Rote Karte':L.hurt[p.id]?'verletzt':'',c=L.capH==p.id,tx=x||(bk?`${zstM(s0.r-pen(s0,pos))} statt ${zstM(q)}`:`${zstM(q)}, ${Math.round(p.f)} %`);
+function lkMan(p,sid,st){const L=LV,pos=SC(sid),rd=L.reds.includes(p.id),v=L.rt[p.id]??6.5,s0=P(L.sel),bk=s0&&!G.xi.includes(s0.id)&&!rd,q=p.r-pen(p,pos),on=edit?G.sl[es]==sid:L.sel==p.id,fr=famOf(p,pos)>=12,neu=!L.orig.xi.includes(p.id),x=rd?'Rote Karte':L.hurt[p.id]?'verletzt':'',c=L.capH==p.id,tx=x||(bk?`${zstK(zstV(s0.r-pen(s0,pos)))} statt ${zstK(zstV(q))}`:`${zstM(q)}, ${Math.round(p.f)} %`);
  return`<button class="tzm${on?' sel':''}${fr?' fr':''}${rd?' aus':''}" ${st} ${rd?'disabled':''} onclick="${edit?`tapSlot('${sid}')`:`lvTap(${p.id})`}" aria-pressed="${on}" aria-label="${p.n}, ${slR(sid).n}, ${zstT(q)}, Kondition ${Math.round(p.f)} Prozent, Note ${lkNo(v)}${x?', '+x:''}${neu?', eingewechselt':''}"><span class=tzj>${tzB(p,pos=='TW')}<b class="l${lkCl(v)}">${lkNo(v)}</b>${neu?'<i class=lkn title="eingewechselt">▲</i>':''}</span><em><i>${slR(sid).s}</i>${sn(p.n)}${c?'<small class="tzc C" title="Kapitän">C</small>':''}${L.yc[p.id]?'<small class=tzy title="Gelbe Karte"></small>':''}<s style="width:${Math.round(p.f)}%;background:${ztFc(p.f)}"></s></em><u class="${x?'':bk?(s0.r-pen(s0,pos)>=q?'g':'n'):'n'}">${tx}</u></button>`}
 {const f=tzMan;tzMan=function(p,sid,st){return lkAn()?lkMan(p,sid,st):f.apply(this,arguments)}}
 /* Bank: die Zahl zeigt die Staerke auf der Position des ausgewaehlten Spielers */
